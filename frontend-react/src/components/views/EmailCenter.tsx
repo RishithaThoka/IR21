@@ -15,32 +15,34 @@ export const EmailCenter: React.FC = () => {
   const currentEmail = emails.find((e) => e.id === selectedEmailId) || filteredEmails[0] || emails[0];
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6">
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#DCEAF2] dark:border-[#1F334A]">
         <div>
-          <div className="flex items-center space-x-2">
-            <Mail className="w-6 h-6 text-blue-600 dark:text-cyan-400" />
-            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Outlook Email Notification Center</h1>
+          <div className="flex items-center space-x-2.5">
+            <div className="w-8 h-8 rounded-lg bg-[#E4F2F9] dark:bg-[#172437] border border-[#A7D8F0] dark:border-[#1F334A] text-[#1769AA] dark:text-[#A7D8F0] flex items-center justify-center font-semibold">
+              <Mail className="w-4 h-4" />
+            </div>
+            <h1 className="text-xl font-bold text-[#142D43] dark:text-[#F0F6FA] tracking-tight">Outlook Email Notification Center</h1>
             <HelpTooltip
               title="Email Center"
               explanation="Microsoft Outlook split-pane notification hub parsing IR.21 XML and RAEX OpData attachments directly into the Difference Checker pipeline."
             />
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Enterprise inbox for GSMA roaming updates & stage authorization alerts.</p>
+          <p className="text-xs text-[#4A657A] dark:text-[#8EA4B8] mt-1 ml-10.5">Enterprise inbox for GSMA roaming updates & stage authorization alerts.</p>
         </div>
       </div>
 
       {/* CATEGORY FILTER BAR */}
-      <div className="flex items-center space-x-2 overflow-x-auto p-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm">
+      <div className="flex items-center space-x-1.5 overflow-x-auto p-1.5 bg-white dark:bg-[#111C2B] border border-[#DCEAF2] dark:border-[#1F334A] rounded-xl shadow-sm">
         {categories.map((cat) => (
           <button
             key={cat}
             onClick={() => setSelectedCategory(cat)}
-            className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
               selectedCategory === cat
-                ? 'bg-blue-600 text-white shadow-sm'
-                : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                ? 'bg-[#1769AA] text-white shadow-sm'
+                : 'text-[#4A657A] dark:text-[#8EA4B8] hover:bg-[#EFF8FC] dark:hover:bg-[#172437]'
             }`}
           >
             {cat}
@@ -49,9 +51,9 @@ export const EmailCenter: React.FC = () => {
       </div>
 
       {/* OUTLOOK SPLIT-PANE CONTAINER */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-sm flex flex-col md:flex-row min-h-[520px]">
+      <div className="bg-white dark:bg-[#111C2B] border border-[#DCEAF2] dark:border-[#1F334A] rounded-xl overflow-hidden shadow-sm flex flex-col md:flex-row min-h-[520px]">
         {/* Left Pane: Email List */}
-        <div className="w-full md:w-80 border-r border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/60 shrink-0">
+        <div className="w-full md:w-80 border-r border-[#DCEAF2] dark:border-[#1F334A] bg-[#EFF8FC]/30 dark:bg-[#0B131E]/40 overflow-y-auto divide-y divide-[#DCEAF2] dark:divide-[#1F334A] shrink-0">
           {filteredEmails.map((email) => {
             const isSelected = email.id === currentEmail?.id;
             return (
@@ -60,20 +62,20 @@ export const EmailCenter: React.FC = () => {
                 onClick={() => setSelectedEmailId(email.id)}
                 className={`p-3.5 cursor-pointer transition-colors space-y-1 ${
                   isSelected
-                    ? 'bg-blue-50 dark:bg-blue-600/20 border-l-4 border-blue-600'
-                    : 'hover:bg-slate-100 dark:hover:bg-slate-800/50'
+                    ? 'bg-[#EFF8FC] dark:bg-[#172437] border-l-4 border-[#1769AA]'
+                    : 'hover:bg-[#EFF8FC]/60 dark:hover:bg-[#172437]/50'
                 }`}
               >
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-slate-900 dark:text-slate-100 line-clamp-1">{email.sender}</span>
-                  <span className="text-[10px] text-slate-400">{email.receivedDate.split(' ')[1] || email.receivedDate}</span>
+                  <span className="font-semibold text-[#142D43] dark:text-[#F0F6FA] line-clamp-1">{email.sender}</span>
+                  <span className="text-[10px] text-[#63798B] font-mono">{email.receivedDate.split(' ')[1] || email.receivedDate}</span>
                 </div>
-                <div className="text-xs font-semibold text-slate-800 dark:text-slate-300 line-clamp-1">{email.subject}</div>
+                <div className="text-xs font-medium text-[#4A657A] dark:text-[#8EA4B8] line-clamp-1">{email.subject}</div>
                 <div className="flex items-center justify-between pt-1">
-                  <span className="px-2 py-0.5 text-[9px] font-mono rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                  <span className="px-2 py-0.5 text-[10px] font-mono rounded bg-white dark:bg-[#111C2B] border border-[#DCEAF2] dark:border-[#1F334A] text-[#1769AA] dark:text-[#A7D8F0]">
                     {email.category}
                   </span>
-                  {email.hasAttachment && <Paperclip className="w-3 h-3 text-slate-400" />}
+                  {email.hasAttachment && <Paperclip className="w-3.5 h-3.5 text-[#63798B]" />}
                 </div>
               </div>
             );
@@ -84,47 +86,47 @@ export const EmailCenter: React.FC = () => {
         {currentEmail ? (
           <div className="flex-1 p-6 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
-              <div className="border-b border-slate-100 dark:border-slate-800 pb-4 space-y-2">
+              <div className="border-b border-[#DCEAF2] dark:border-[#1F334A] pb-4 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="px-2.5 py-1 text-xs font-mono font-bold rounded-full bg-blue-50 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300">
+                  <span className="px-2.5 py-0.5 text-xs font-mono font-medium rounded-full bg-[#EFF8FC] text-[#1769AA] border border-[#A7D8F0] dark:bg-[#172437] dark:text-[#A7D8F0] dark:border-[#1F334A]">
                     {currentEmail.category}
                   </span>
-                  <span className="text-xs text-slate-500">{currentEmail.receivedDate}</span>
+                  <span className="text-xs text-[#63798B] font-mono">{currentEmail.receivedDate}</span>
                 </div>
 
-                <h2 className="text-lg font-bold text-slate-900 dark:text-white">{currentEmail.subject}</h2>
+                <h2 className="text-base font-semibold text-[#142D43] dark:text-[#F0F6FA]">{currentEmail.subject}</h2>
 
-                <div className="text-xs text-slate-600 dark:text-slate-400 space-y-0.5 font-mono">
-                  <div>From: <span className="text-slate-900 dark:text-slate-200 font-bold">{currentEmail.sender}</span> ({currentEmail.senderEmail})</div>
-                  <div>To: <span className="text-slate-900 dark:text-slate-200 font-bold">{currentEmail.recipient}</span></div>
+                <div className="text-xs text-[#4A657A] dark:text-[#8EA4B8] space-y-0.5 font-mono">
+                  <div>From: <span className="text-[#142D43] dark:text-[#F0F6FA] font-medium">{currentEmail.sender}</span> ({currentEmail.senderEmail})</div>
+                  <div>To: <span className="text-[#142D43] dark:text-[#F0F6FA] font-medium">{currentEmail.recipient}</span></div>
                 </div>
               </div>
 
               {/* Email Body */}
               <div 
-                className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed font-sans bg-slate-50 dark:bg-slate-950 p-4 rounded-2xl border border-slate-200 dark:border-slate-800"
+                className="text-xs text-[#142D43] dark:text-[#F0F6FA] leading-relaxed font-sans bg-[#EFF8FC]/40 dark:bg-[#172437]/40 p-4 rounded-xl border border-[#DCEAF2] dark:border-[#1F334A]"
                 dangerouslySetInnerHTML={{ __html: currentEmail.body }}
               />
 
               {/* ATTACHMENT ACTION BAR */}
               {currentEmail.hasAttachment && (
-                <div className="p-4 bg-blue-50/50 dark:bg-slate-950 rounded-2xl border border-blue-200 dark:border-blue-500/30 flex items-center justify-between">
+                <div className="p-4 bg-[#EFF8FC] dark:bg-[#172437] rounded-xl border border-[#A7D8F0] dark:border-[#1F334A] flex items-center justify-between">
                   <div className="flex items-center space-x-3">
-                    <Paperclip className="w-5 h-5 text-blue-600 dark:text-cyan-400" />
+                    <Paperclip className="w-4 h-4 text-[#1769AA] dark:text-[#A7D8F0]" />
                     <div>
-                      <div className="text-xs font-bold text-slate-900 dark:text-slate-100">{currentEmail.attachmentName}</div>
-                      <div className="text-[10px] text-slate-500">{currentEmail.attachmentType} • Auto Schema Inspection Ready</div>
+                      <div className="text-xs font-semibold text-[#142D43] dark:text-[#F0F6FA]">{currentEmail.attachmentName}</div>
+                      <div className="text-[11px] text-[#4A657A] dark:text-[#8EA4B8]">{currentEmail.attachmentType} • Auto Schema Inspection Ready</div>
                     </div>
                   </div>
 
                   {currentEmail.processedStatus === 'Auto-Ingested' ? (
-                    <span className="inline-flex items-center px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/20 dark:text-emerald-300 rounded-xl text-xs font-bold">
+                    <span className="inline-flex items-center px-3 py-1 bg-[#20A779]/10 text-[#20A779] border border-[#20A779]/30 rounded-lg text-xs font-medium">
                       <CheckCircle2 className="w-3.5 h-3.5 mr-1" /> Ingested to Difference Engine
                     </span>
                   ) : (
                     <button
                       onClick={() => {}}
-                      className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-xl shadow-md shadow-blue-600/20 transition-all flex items-center space-x-1.5"
+                      className="px-3.5 py-1.5 bg-[#1769AA] hover:bg-[#13568c] text-white text-xs font-medium rounded-lg shadow-sm transition-all flex items-center space-x-1.5"
                     >
                       <RefreshCw className="w-3.5 h-3.5" />
                       <span>Ingest Attachment to Pipeline</span>
@@ -135,7 +137,7 @@ export const EmailCenter: React.FC = () => {
             </div>
           </div>
         ) : (
-          <div className="flex-1 p-12 text-center text-xs text-slate-500 flex items-center justify-center">
+          <div className="flex-1 p-12 text-center text-xs text-[#63798B] flex items-center justify-center">
             Select an email message to view contents
           </div>
         )}

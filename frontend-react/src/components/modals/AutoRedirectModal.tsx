@@ -18,21 +18,21 @@ export const AutoRedirectModal: React.FC = () => {
   if (!autoRedirect.open) return null;
 
   return (
-    <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-md z-50 flex items-center justify-center p-4">
-      <div className="bg-white dark:bg-slate-900 border-2 border-emerald-500 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 relative animate-in fade-in zoom-in-95 duration-200">
-        <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+    <div className="fixed inset-0 bg-[#0B131E]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div className="bg-white dark:bg-[#111C2B] border border-[#DCEAF2] dark:border-[#1F334A] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 relative animate-in fade-in zoom-in-95 duration-200">
+        <div className="flex items-center justify-between border-b border-[#DCEAF2] dark:border-[#1F334A] pb-3">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-2xl bg-emerald-50 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30 flex items-center justify-center font-bold">
-              <CheckCircle2 className="w-6 h-6 stroke-[2.5]" />
+            <div className="w-10 h-10 rounded-xl bg-[#20A779]/10 text-[#20A779] border border-[#20A779]/30 flex items-center justify-center">
+              <CheckCircle2 className="w-5 h-5 stroke-[2.2]" />
             </div>
             <div>
-              <h3 className="text-base font-extrabold text-slate-900 dark:text-white">Workflow Stage Complete</h3>
-              <p className="text-xs text-emerald-600 dark:text-emerald-400 font-mono font-bold">Automatic Workflow Advancement</p>
+              <h3 className="text-base font-bold text-[#142D43] dark:text-[#F0F6FA]">Workflow Stage Complete</h3>
+              <p className="text-xs text-[#20A779] font-mono font-medium">Automatic Workflow Advancement</p>
             </div>
           </div>
           <button
             onClick={closeAutoRedirectModal}
-            className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="text-[#63798B] hover:text-[#142D43] dark:text-[#8EA4B8] dark:hover:text-[#F0F6FA] p-1.5 rounded-lg hover:bg-[#EFF8FC] dark:hover:bg-[#172437] transition-colors"
             title="Close modal"
           >
             <X className="w-5 h-5" />
@@ -40,17 +40,17 @@ export const AutoRedirectModal: React.FC = () => {
         </div>
 
         <div className="my-2 space-y-2">
-          <p className="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-relaxed">{autoRedirect.message}</p>
-          <div className="p-3 bg-blue-50 dark:bg-blue-500/10 rounded-2xl border border-blue-200 dark:border-blue-500/30 text-xs font-mono flex items-center justify-between text-blue-700 dark:text-cyan-300">
-            <span>Next Stage: <strong className="font-extrabold">{autoRedirect.nextStepName}</strong></span>
-            <span className="font-extrabold animate-pulse">Auto-proceed in {autoRedirect.countdown}s</span>
+          <p className="text-xs font-normal text-[#4A657A] dark:text-[#A0B3C6] leading-relaxed">{autoRedirect.message}</p>
+          <div className="p-3 bg-[#EFF8FC] dark:bg-[#172437] rounded-xl border border-[#DCEAF2] dark:border-[#1F334A] text-xs font-mono flex items-center justify-between text-[#1769AA] dark:text-[#43C6DB]">
+            <span>Next Stage: <strong className="font-semibold text-[#142D43] dark:text-[#F0F6FA]">{autoRedirect.nextStepName}</strong></span>
+            <span className="font-medium animate-pulse text-[#1769AA] dark:text-[#A7D8F0]">Auto-proceed in {autoRedirect.countdown}s</span>
           </div>
         </div>
 
-        <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between space-x-3">
+        <div className="pt-2 border-t border-[#DCEAF2] dark:border-[#1F334A] flex items-center justify-between space-x-3">
           <button
             onClick={closeAutoRedirectModal}
-            className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-colors"
+            className="px-4 py-2 bg-[#EFF8FC] dark:bg-[#172437] hover:bg-[#E4F2F9] dark:hover:bg-[#1F334A] text-[#142D43] dark:text-[#F0F6FA] border border-[#DCEAF2] dark:border-[#1F334A] text-xs font-medium rounded-xl transition-colors"
           >
             Stay on this page
           </button>
@@ -61,7 +61,7 @@ export const AutoRedirectModal: React.FC = () => {
               closeAutoRedirectModal();
               setActiveTab(target);
             }}
-            className="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-black rounded-xl shadow-md shadow-blue-600/30 transition-all flex items-center space-x-1.5"
+            className="px-5 py-2 bg-[#1769AA] hover:bg-[#13568c] text-white text-xs font-semibold rounded-xl shadow-sm transition-all flex items-center space-x-1.5"
           >
             <span>Continue Now</span>
             <ArrowRight className="w-4 h-4" />

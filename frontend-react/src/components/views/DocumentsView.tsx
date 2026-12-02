@@ -77,24 +77,24 @@ export const DocumentsView: React.FC = () => {
   const regionsList = Object.keys(groupedData).sort();
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6">
+    <div className="w-full p-4 sm:p-6 lg:p-8 space-y-6 animate-fade-in">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#DCEAF2] dark:border-[#1F334A]">
         <div>
           <div className="flex items-center space-x-2">
-            <FileText className="w-6 h-6 text-blue-600 dark:text-cyan-400" />
-            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Documents Ingest Repository</h1>
+            <FileText className="w-6 h-6 text-[#1769AA] dark:text-[#43C6DB]" />
+            <h1 className="text-2xl font-bold text-[#142D43] dark:text-white tracking-tight">Documents Ingest Repository</h1>
             <HelpTooltip
               title="Documents Ingest"
               explanation="Central repository of all ingested GSMA IR.21 XML, RAEX OpData, and TAP3 billing files parsed across Mail Repository, Auto RAEX, and Manual Upload sources."
             />
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Multi-channel telecom document intake & schema validation repository.</p>
+          <p className="text-xs text-[#63798B] dark:text-[#8EA4B8] mt-1 font-normal">Multi-channel telecom document intake & schema validation repository.</p>
         </div>
 
         <button
           onClick={() => setQuickUploadOpen(true)}
-          className="flex items-center space-x-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-semibold shadow-md shadow-blue-600/20 transition-all self-start"
+          className="flex items-center space-x-1.5 px-4 py-2 bg-gradient-to-r from-[#1769AA] to-[#1E7DC5] hover:from-[#135A94] hover:to-[#1769AA] active:scale-[0.98] text-white rounded-xl text-xs font-semibold shadow-telecom transition-all self-start"
         >
           <Upload className="w-4 h-4" />
           <span>Upload Document</span>
@@ -103,23 +103,23 @@ export const DocumentsView: React.FC = () => {
 
       {/* SEARCH AND GROUPED LIST */}
       <div className="space-y-4">
-        <div className="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl flex items-center justify-between shadow-sm">
+        <div className="p-4 bg-white dark:bg-[#111C2B] border border-[#DCEAF2] dark:border-[#1F334A] rounded-2xl flex items-center justify-between shadow-card">
           <div className="relative w-full sm:w-72">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#63798B] dark:text-[#8EA4B8]" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by operator or title..."
-              className="w-full pl-9 pr-3 py-1.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-blue-500"
+              className="w-full pl-9 pr-3 py-1.5 bg-[#EFF8FC]/70 dark:bg-[#0B131E] border border-[#DCEAF2] dark:border-[#1F334A] rounded-xl text-xs text-[#142D43] dark:text-[#F0F6FA] placeholder-[#63798B] focus:outline-none focus:border-[#1769AA]"
             />
           </div>
-          <span className="text-xs text-slate-500 font-mono font-bold">{filteredDocs.length} Total Files</span>
+          <span className="text-xs text-[#63798B] dark:text-[#8EA4B8] font-mono font-medium">{filteredDocs.length} Total Files</span>
         </div>
 
         {/* REGION ACCORDIONS */}
         {regionsList.length === 0 ? (
-          <div className="p-12 text-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl text-slate-500 text-xs">
+          <div className="p-12 text-center bg-white dark:bg-[#111C2B] border border-[#DCEAF2] dark:border-[#1F334A] rounded-2xl text-[#63798B] text-xs">
             No documents found matching search criteria.
           </div>
         ) : (
@@ -129,51 +129,51 @@ export const DocumentsView: React.FC = () => {
             const isRegionExpanded = !!expandedRegions[region];
 
             return (
-              <div key={region} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-sm">
+              <div key={region} className="bg-white dark:bg-[#111C2B] border border-[#DCEAF2] dark:border-[#1F334A] rounded-2xl overflow-hidden shadow-card">
                 {/* Region Header */}
                 <button
                   onClick={() => toggleRegion(region)}
-                  className="w-full px-6 py-4 bg-slate-50/55 dark:bg-slate-950/40 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between text-slate-900 dark:text-slate-100"
+                  className="w-full px-5 py-3.5 bg-[#EFF8FC]/50 dark:bg-[#172437]/30 border-b border-[#DCEAF2] dark:border-[#1F334A] flex items-center justify-between text-[#142D43] dark:text-[#F0F6FA] hover:bg-[#E4F2F9]/50 transition-colors"
                 >
                   <div className="flex items-center space-x-3">
-                    <Globe className="w-5 h-5 text-blue-600 dark:text-cyan-400" />
-                    <span className="font-extrabold text-sm tracking-tight">{region} Region</span>
-                    <span className="px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-[10px] font-mono font-bold">
+                    <Globe className="w-4.5 h-4.5 text-[#1769AA] dark:text-[#43C6DB]" />
+                    <span className="font-bold text-sm tracking-tight">{region} Region</span>
+                    <span className="px-2 py-0.5 rounded-full bg-[#E4F2F9] dark:bg-[#172437] text-[#1769AA] dark:text-[#A7D8F0] text-[10px] font-mono font-medium border border-[#DCEAF2] dark:border-[#1F334A]">
                       {operatorNames.length} Operators
                     </span>
                   </div>
-                  {isRegionExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+                  {isRegionExpanded ? <ChevronDown className="w-4 h-4 text-[#63798B]" /> : <ChevronRight className="w-4 h-4 text-[#63798B]" />}
                 </button>
 
                 {/* Operators inside Region */}
                 {isRegionExpanded && (
-                  <div className="p-4 space-y-4">
+                  <div className="p-4 space-y-3.5">
                     {operatorNames.map((operator) => {
                       const docs = operatorsData[operator];
                       const opKey = `${region}-${operator}`;
                       const isOpExpanded = expandedOperators[opKey] !== false; // expanded by default
 
                       return (
-                        <div key={operator} className="border border-slate-150 dark:border-slate-800/80 rounded-2xl overflow-hidden bg-slate-50/20 dark:bg-slate-950/20">
+                        <div key={operator} className="border border-[#DCEAF2] dark:border-[#1F334A] rounded-xl overflow-hidden bg-[#EFF8FC]/20 dark:bg-[#0B131E]/30">
                           {/* Operator sub-header */}
                           <button
                             onClick={() => toggleOperator(opKey)}
-                            className="w-full px-4 py-3 bg-slate-100/50 dark:bg-slate-900/60 border-b border-slate-150 dark:border-slate-800 flex items-center justify-between text-slate-800 dark:text-slate-200"
+                            className="w-full px-4 py-2.5 bg-[#EFF8FC]/40 dark:bg-[#111C2B]/60 border-b border-[#DCEAF2] dark:border-[#1F334A] flex items-center justify-between text-[#142D43] dark:text-[#F0F6FA]"
                           >
                             <div className="flex items-center space-x-2.5">
-                              <Folder className="w-4 h-4 text-amber-500 fill-amber-500/20" />
-                              <span className="font-bold text-xs">{operator}</span>
-                              <span className="text-[10px] font-mono text-slate-400">({docs.length} docs)</span>
+                              <Folder className="w-4 h-4 text-[#398FC2] fill-[#398FC2]/15" />
+                              <span className="font-semibold text-xs">{operator}</span>
+                              <span className="text-[10px] font-mono text-[#63798B] dark:text-[#8EA4B8]">({docs.length} docs)</span>
                             </div>
-                            {isOpExpanded ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
+                            {isOpExpanded ? <ChevronDown className="w-3.5 h-3.5 text-[#63798B]" /> : <ChevronRight className="w-3.5 h-3.5 text-[#63798B]" />}
                           </button>
 
                           {/* Operator Documents Table */}
                           {isOpExpanded && (
                             <div className="overflow-x-auto">
-                              <table className="w-full text-left text-xs bg-white dark:bg-slate-900">
+                              <table className="w-full text-left text-xs bg-white dark:bg-[#111C2B]">
                                 <thead>
-                                  <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 font-mono text-[10px] bg-slate-50/30 dark:bg-slate-950/20">
+                                  <tr className="border-b border-[#DCEAF2] dark:border-[#1F334A] text-[#63798B] dark:text-[#8EA4B8] font-mono text-[10px] bg-[#EFF8FC]/30 dark:bg-[#0B131E]/20">
                                     <th className="p-3 font-semibold">Document Title</th>
                                     <th className="p-3 font-semibold">MCC/MNC</th>
                                     <th className="p-3 font-semibold">Doc Type</th>
@@ -183,14 +183,14 @@ export const DocumentsView: React.FC = () => {
                                     <th className="p-3 font-semibold text-right">Actions</th>
                                   </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 font-mono text-[10px]">
+                                <tbody className="divide-y divide-[#DCEAF2]/60 dark:divide-[#1F334A]/60 font-mono text-[10px]">
                                   {docs.map((doc) => (
-                                    <tr key={doc.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
-                                      <td className="p-3 font-sans font-bold text-slate-900 dark:text-slate-100 max-w-xs truncate">{doc.title}</td>
-                                      <td className="p-3 text-blue-600 dark:text-cyan-400 font-bold">{doc.mccMnc}</td>
-                                      <td className="p-3 text-slate-700 dark:text-slate-300">{doc.docType}</td>
-                                      <td className="p-3 text-slate-500">{doc.source}</td>
-                                      <td className="p-3 text-slate-500">{doc.version}</td>
+                                    <tr key={doc.id} className="hover:bg-[#EFF8FC]/50 dark:hover:bg-[#172437]/30 transition-colors">
+                                      <td className="p-3 font-sans font-medium text-[#142D43] dark:text-[#F0F6FA] max-w-xs truncate">{doc.title}</td>
+                                      <td className="p-3 text-[#1769AA] dark:text-[#43C6DB] font-semibold">{doc.mccMnc}</td>
+                                      <td className="p-3 font-sans text-[#142D43] dark:text-[#F0F6FA]">{doc.docType}</td>
+                                      <td className="p-3 font-sans text-[#4A657A] dark:text-[#8EA4B8]">{doc.source}</td>
+                                      <td className="p-3 text-[#4A657A] dark:text-[#8EA4B8]">{doc.version}</td>
                                       <td className="p-3">
                                         <StatusBadge status={doc.status} size="sm" />
                                       </td>
@@ -200,7 +200,7 @@ export const DocumentsView: React.FC = () => {
                                             setSelectedDocId(doc.id);
                                             setActiveTab('document-viewer');
                                           }}
-                                          className="p-1.5 text-blue-600 dark:text-cyan-400 hover:bg-blue-50 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                                          className="p-1.5 text-[#1769AA] dark:text-[#43C6DB] hover:bg-[#E4F2F9] dark:hover:bg-[#172437] rounded-lg transition-colors"
                                           title="View Document Fields"
                                         >
                                           <Eye className="w-3.5 h-3.5" />

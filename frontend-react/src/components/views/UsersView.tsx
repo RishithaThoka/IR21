@@ -193,21 +193,21 @@ export const UsersView: React.FC = () => {
   };
 
   return (
-    <div className="p-6 space-y-6 max-w-6xl mx-auto">
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center">
-            <Users className="w-5 h-5 text-white" />
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#DCEAF2] dark:border-[#1F334A]">
+        <div>
+          <div className="flex items-center space-x-2.5">
+            <div className="w-8 h-8 rounded-lg bg-[#E4F2F9] dark:bg-[#172437] border border-[#A7D8F0] dark:border-[#1F334A] text-[#1769AA] dark:text-[#A7D8F0] flex items-center justify-center font-semibold">
+              <Users className="w-4 h-4" />
+            </div>
+            <h1 className="text-xl font-bold text-[#142D43] dark:text-[#F0F6FA] tracking-tight">User Management</h1>
           </div>
-          <div>
-            <h1 className="text-xl font-extrabold text-slate-900 dark:text-white">User Management</h1>
-            <p className="text-xs text-slate-500 dark:text-slate-400">Manage accounts, roles, and domain assignments</p>
-          </div>
+          <p className="text-xs text-[#4A657A] dark:text-[#8EA4B8] mt-1 ml-10.5">Manage accounts, roles, and domain assignments</p>
         </div>
         <button
           onClick={() => { setShowCreate(true); setTempPassword(null); }}
-          className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-xl flex items-center space-x-2 transition-colors shadow-lg shadow-blue-600/20"
+          className="px-3.5 py-2 bg-[#1769AA] hover:bg-[#13568c] text-white text-xs font-medium rounded-lg flex items-center space-x-2 transition-colors shadow-sm self-start md:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>Create User</span>
@@ -216,10 +216,10 @@ export const UsersView: React.FC = () => {
 
       {/* Error */}
       {error && (
-        <div className="p-4 bg-rose-500/10 border border-rose-500/30 rounded-2xl flex items-center space-x-3 text-xs text-rose-300">
+        <div className="p-4 bg-[#D9535D]/10 border border-[#D9535D]/30 rounded-xl flex items-center space-x-3 text-xs text-[#D9535D]">
           <AlertTriangle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
-          <button onClick={() => setError(null)} className="ml-auto text-rose-400 hover:text-rose-300">
+          <button onClick={() => setError(null)} className="ml-auto text-[#D9535D] hover:opacity-80">
             <XCircle className="w-4 h-4" />
           </button>
         </div>

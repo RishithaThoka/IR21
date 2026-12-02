@@ -13,11 +13,11 @@ const DOMAIN_OPTIONS = [
   'General', 'Routing (GT)', 'Security (IPsec)', 'Commercial (IOT)', 'Network (Core)',
 ];
 const DOMAIN_COLORS: Record<string, string> = {
-  'General':           'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
-  'Routing (GT)':      'bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300',
-  'Security (IPsec)':  'bg-violet-100 text-violet-700 dark:bg-violet-900/50 dark:text-violet-300',
-  'Commercial (IOT)':  'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300',
-  'Network (Core)':    'bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300',
+  'General': 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
+  'Routing (GT)': 'bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300',
+  'Security (IPsec)': 'bg-violet-100 text-violet-700 dark:bg-violet-900/50 dark:text-violet-300',
+  'Commercial (IOT)': 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300',
+  'Network (Core)': 'bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300',
 };
 const domainColor = (d: string) => DOMAIN_COLORS[d] ?? 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400';
 
@@ -25,9 +25,8 @@ interface ToastMsg { message: string; type: 'success' | 'error'; }
 const Toast: React.FC<ToastMsg & { onClose: () => void }> = ({ message, type, onClose }) => {
   useEffect(() => { const t = setTimeout(onClose, 5000); return () => clearTimeout(t); }, [onClose]);
   return (
-    <div className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] flex items-center space-x-3 px-5 py-3 rounded-2xl shadow-2xl text-sm font-semibold ${
-      type === 'success' ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white'
-    }`}>
+    <div className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] flex items-center space-x-3 px-5 py-3 rounded-2xl shadow-2xl text-sm font-semibold ${type === 'success' ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white'
+      }`}>
       {type === 'success' ? <CheckCircle2 className="w-4 h-4" /> : <AlertTriangle className="w-4 h-4" />}
       <span>{message}</span>
       <button onClick={onClose}><X className="w-3.5 h-3.5" /></button>
@@ -166,29 +165,29 @@ export const AdminCatalogView: React.FC = () => {
         body: JSON.stringify({ active: !entry.active }),
       });
       if (res.ok) await fetchAdminCatalog();
-    } catch {}
+    } catch { }
   };
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6">
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
-        <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center shadow-md shadow-blue-500/20">
-            <BookOpen className="w-5 h-5 text-white" />
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#DCEAF2] dark:border-[#1F334A]">
+        <div className="flex items-center space-x-2.5">
+          <div className="w-8 h-8 rounded-lg bg-[#E4F2F9] dark:bg-[#172437] border border-[#A7D8F0] dark:border-[#1F334A] text-[#1769AA] dark:text-[#A7D8F0] flex items-center justify-center font-semibold">
+            <BookOpen className="w-4 h-4" />
           </div>
           <div>
-            <h1 className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">Ownership Catalog</h1>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Explicit field-path → domain assignments (overrides keyword engine)</p>
+            <h1 className="text-xl font-bold text-[#142D43] dark:text-[#F0F6FA] tracking-tight">Ownership Catalog</h1>
+            <p className="text-xs text-[#4A657A] dark:text-[#8EA4B8] mt-0.5">Explicit field-path → domain assignments (overrides keyword engine)</p>
           </div>
         </div>
         <div className="flex items-center space-x-2">
-          <button onClick={() => fetchAdminCatalog()} className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors" title="Refresh">
+          <button onClick={() => fetchAdminCatalog()} className="p-2 text-[#63798B] hover:text-[#142D43] dark:hover:text-[#F0F6FA] hover:bg-[#EFF8FC] dark:hover:bg-[#172437] rounded-lg transition-colors" title="Refresh">
             <RefreshCw className="w-4 h-4" />
           </button>
           <button
             onClick={() => { setEditingId(null); setForm(EMPTY_FORM); setShowForm(true); }}
-            className="flex items-center space-x-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold shadow-md shadow-blue-600/20 transition-all hover:scale-105"
+            className="flex items-center space-x-1.5 px-3.5 py-2 bg-[#1769AA] hover:bg-[#13568c] text-white rounded-lg text-xs font-medium shadow-sm transition-all"
           >
             <Plus className="w-4 h-4" />
             <span>Add Entry</span>

@@ -286,7 +286,7 @@ export const useStore = create<AppState>((set, get) => ({
   smtpStatus: null,
 
   workflowSteps: WORKFLOW_STEPS_DATA,
-  currentWorkflowStepId: 4,
+  currentWorkflowStepId: 0,
   autoRedirect: {
     open: false,
     message: '',
@@ -344,7 +344,16 @@ export const useStore = create<AppState>((set, get) => ({
         const nextTab = get().activeTab === 'landing' || get().activeTab === 'login' ? 'dashboard' : get().activeTab;
         // If the post-login target tab isn't accessible to this role, redirect to dashboard
         const finalTab = canAccessTab(role, nextTab) ? nextTab : 'dashboard';
-        set({ isLoggedIn: true, token: data.token, activeRole: role, activeTab: finalTab, userFullName: data.full_name || '', userEmail: username });
+        const matchedStep = get().workflowSteps.find((s) => s.tabKey === finalTab);
+        set({
+          isLoggedIn: true,
+          token: data.token,
+          activeRole: role,
+          activeTab: finalTab,
+          currentWorkflowStepId: matchedStep ? matchedStep.id : 0,
+          userFullName: data.full_name || '',
+          userEmail: username
+        });
         await get().loadAllData();
         return true;
       }
@@ -376,6 +385,9 @@ export const useStore = create<AppState>((set, get) => ({
       userEmail: '',
       activeRole: 'Analyst' as UserRole,
       activeTab: 'landing',
+      currentWorkflowStepId: 0,
+      selectedDocId: null,
+      selectedDocWorkflow: null,
       documents: [],
       deltas: [],
       approvalChains: [],
@@ -410,7 +422,16 @@ export const useStore = create<AppState>((set, get) => ({
           localStorage.setItem('user_email', data.username || '');
           const nextTab = get().activeTab === 'landing' ? 'dashboard' : get().activeTab;
           const finalTab = canAccessTab(role, nextTab) ? nextTab : 'dashboard';
-          set({ isLoggedIn: true, token, activeRole: role, activeTab: finalTab, userFullName: data.full_name || '', userEmail: data.username || '' });
+          const matchedStep = get().workflowSteps.find((s) => s.tabKey === finalTab);
+          set({
+            isLoggedIn: true,
+            token,
+            activeRole: role,
+            activeTab: finalTab,
+            currentWorkflowStepId: matchedStep ? matchedStep.id : 0,
+            userFullName: data.full_name || '',
+            userEmail: data.username || ''
+          });
           await get().loadAllData();
           return;
         }
@@ -791,7 +812,7 @@ export const useStore = create<AppState>((set, get) => ({
 
         return {
           id: e.id,
-          sender: 'GSMA InfoExchange',
+          sender: 'Mobileum Roaming Daemon',
           senderEmail: 'no-reply@mobileum.com',
           recipient: e.to_email,
           subject: e.subject,

@@ -10,7 +10,7 @@ interface NodeDetailModalProps {
 const NODE_DETAILS: Record<string, { title: string; subtitle: string; description: string; icon: any; samplePayload: string; status: string }> = {
   'node-mail': {
     title: '1. Mail Repository & Exchange Auto-Ingest',
-    subtitle: 'GSMA InfoExchange Email Ingestion Daemon',
+    subtitle: 'Automated Partner Email Ingestion Daemon',
     description: 'Monitors inbound SMTP mailboxes from global roaming partners (Vodafone, Mobily, AT&T). Automatically extracts IR.21 XML & RAEX attachments.',
     icon: FileText,
     status: 'Completed (Green)',
@@ -136,39 +136,39 @@ export const NodeDetailModal: React.FC<NodeDetailModalProps> = ({ nodeId, onClos
   const Icon = nodeInfo.icon;
 
   return (
-    <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-md z-50 flex items-center justify-center p-4">
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-xl w-full p-6 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200 space-y-4">
-        <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+    <div className="fixed inset-0 bg-[#0B131E]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div className="bg-white dark:bg-[#111C2B] border border-[#DCEAF2] dark:border-[#1F334A] rounded-2xl max-w-xl w-full p-6 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200 space-y-4">
+        <div className="flex items-center justify-between pb-4 border-b border-[#DCEAF2] dark:border-[#1F334A]">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-2xl bg-blue-50 dark:bg-blue-600/20 text-blue-600 dark:text-cyan-400 border border-blue-200 dark:border-blue-500/30 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-[#EFF8FC] dark:bg-[#172437] text-[#1769AA] dark:text-[#A7D8F0] border border-[#A7D8F0]/40 flex items-center justify-center">
               <Icon className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">{nodeInfo.title}</h3>
-              <p className="text-xs text-blue-600 dark:text-cyan-400 font-mono">{nodeInfo.subtitle}</p>
+              <h3 className="text-base font-bold text-[#142D43] dark:text-[#F0F6FA]">{nodeInfo.title}</h3>
+              <p className="text-xs text-[#1769AA] dark:text-[#43C6DB] font-mono">{nodeInfo.subtitle}</p>
             </div>
           </div>
-          <button onClick={onClose} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
+          <button onClick={onClose} className="text-[#63798B] hover:text-[#142D43] dark:text-[#8EA4B8] dark:hover:text-[#F0F6FA] p-1.5 rounded-lg hover:bg-[#EFF8FC] dark:hover:bg-[#172437] transition-colors">
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <div className="my-4 space-y-4 text-xs">
-          <div className="p-4 bg-slate-50 dark:bg-slate-950 rounded-2xl border border-slate-200 dark:border-slate-800">
-            <div className="text-[10px] text-slate-500 font-mono font-bold">STATUS STATE</div>
-            <div className="font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">{nodeInfo.status}</div>
-            <p className="text-slate-700 dark:text-slate-300 mt-2 leading-relaxed">{nodeInfo.description}</p>
+          <div className="p-4 bg-[#EFF8FC]/50 dark:bg-[#0B131E] rounded-xl border border-[#DCEAF2] dark:border-[#1F334A]">
+            <div className="text-[10px] text-[#63798B] dark:text-[#8EA4B8] font-mono font-medium tracking-wider">STATUS STATE</div>
+            <div className="font-semibold text-[#20A779] mt-0.5">{nodeInfo.status}</div>
+            <p className="text-[#4A657A] dark:text-[#A0B3C6] mt-2 leading-relaxed font-normal">{nodeInfo.description}</p>
           </div>
 
           <div>
-            <div className="text-[10px] font-mono text-slate-500 mb-1 font-bold">LIVE TELECOM JSON PAYLOAD</div>
-            <div className="bg-slate-900 p-4 rounded-2xl border border-slate-800 font-mono text-[11px] text-cyan-300 overflow-x-auto shadow-inner">
+            <div className="text-[10px] font-mono text-[#63798B] dark:text-[#8EA4B8] mb-1.5 font-medium">LIVE TELECOM JSON PAYLOAD</div>
+            <div className="bg-[#0B131E] p-4 rounded-xl border border-[#1F334A] font-mono text-[11px] text-[#43C6DB] overflow-x-auto shadow-inner">
               <pre>{nodeInfo.samplePayload}</pre>
             </div>
           </div>
         </div>
 
-        <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <div className="pt-3 border-t border-[#DCEAF2] dark:border-[#1F334A] flex items-center justify-between">
           <button
             onClick={() => {
               if (nodeId === 'node-diff') setActiveTab('difference-checker');
@@ -178,14 +178,14 @@ export const NodeDetailModal: React.FC<NodeDetailModalProps> = ({ nodeId, onClos
               else setActiveTab('master-repo');
               onClose();
             }}
-            className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-xl shadow-md shadow-blue-600/20 transition-colors"
+            className="px-4 py-2 bg-[#1769AA] hover:bg-[#13568c] text-white text-xs font-semibold rounded-xl shadow-sm transition-colors"
           >
             Launch Module View
           </button>
 
           <button
             onClick={onClose}
-            className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-300 text-xs font-semibold rounded-xl transition-colors"
+            className="px-4 py-2 bg-[#EFF8FC] dark:bg-[#172437] hover:bg-[#E4F2F9] dark:hover:bg-[#1F334A] text-[#142D43] dark:text-[#F0F6FA] border border-[#DCEAF2] dark:border-[#1F334A] text-xs font-medium rounded-xl transition-colors"
           >
             Close Node Details
           </button>

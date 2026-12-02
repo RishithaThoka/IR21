@@ -106,29 +106,31 @@ export const RollbackCenter: React.FC = () => {
   };
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6">
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#DCEAF2] dark:border-[#1F334A]">
         <div>
-          <div className="flex items-center space-x-2">
-            <RotateCcw className="w-6 h-6 text-orange-600 dark:text-orange-400" />
-            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Automated Rollback Engine</h1>
+          <div className="flex items-center space-x-2.5">
+            <div className="w-8 h-8 rounded-lg bg-[#E4F2F9] dark:bg-[#172437] border border-[#A7D8F0] dark:border-[#1F334A] text-[#1769AA] dark:text-[#A7D8F0] flex items-center justify-center font-semibold">
+              <RotateCcw className="w-4 h-4" />
+            </div>
+            <h1 className="text-xl font-bold text-[#142D43] dark:text-[#F0F6FA] tracking-tight">Automated Rollback Engine</h1>
             <HelpTooltip
               title="Rollback Center"
               explanation="1-click emergency snapshot restoration engine allowing operators to safely revert misconfigured GT, APN, or SEPP parameters within 30 seconds."
             />
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">1-click baseline snapshot restoration & emergency outage recovery.</p>
+          <p className="text-xs text-[#4A657A] dark:text-[#8EA4B8] mt-1 ml-10.5">1-click baseline snapshot restoration & emergency outage recovery.</p>
         </div>
       </div>
 
       <div className="flex flex-col lg:flex-row gap-6 items-stretch">
         {/* Left Side: Tree Selector */}
-        <div className="w-full lg:w-80 shrink-0 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-4 space-y-4 shadow-sm self-start">
-          <h3 className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider px-2">Operator Directory</h3>
-          <div className="space-y-2 max-h-[600px] overflow-y-auto pr-1">
+        <div className="w-full lg:w-80 shrink-0 bg-white dark:bg-[#111C2B] border border-[#DCEAF2] dark:border-[#1F334A] rounded-xl p-4 space-y-4 shadow-sm self-start">
+          <h3 className="text-[11px] font-mono font-semibold text-[#63798B] dark:text-[#8EA4B8] uppercase tracking-wider px-2">Operator Directory</h3>
+          <div className="space-y-1.5 max-h-[600px] overflow-y-auto pr-1">
             {regionsList.length === 0 ? (
-              <div className="p-4 text-center text-slate-500 text-[11px] font-mono">No operators found.</div>
+              <div className="p-4 text-center text-[#63798B] text-xs font-mono">No operators found.</div>
             ) : (
               regionsList.map((region) => {
                 const operators = groupedTree[region];
@@ -139,17 +141,17 @@ export const RollbackCenter: React.FC = () => {
                   <div key={region} className="space-y-1">
                     <button
                       onClick={() => toggleRegion(region)}
-                      className="w-full flex items-center justify-between p-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 text-left text-slate-700 dark:text-slate-300 font-extrabold text-xs"
+                      className="w-full flex items-center justify-between p-2 rounded-lg hover:bg-[#EFF8FC] dark:hover:bg-[#172437] text-left text-[#142D43] dark:text-[#F0F6FA] font-semibold text-xs transition-colors"
                     >
                       <div className="flex items-center space-x-2">
-                        <Globe className="w-3.5 h-3.5 text-blue-600 dark:text-cyan-400" />
+                        <Globe className="w-3.5 h-3.5 text-[#1769AA] dark:text-[#A7D8F0]" />
                         <span>{region}</span>
                       </div>
-                      {isRegionExpanded ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
+                      {isRegionExpanded ? <ChevronDown className="w-3.5 h-3.5 text-[#63798B]" /> : <ChevronRight className="w-3.5 h-3.5 text-[#63798B]" />}
                     </button>
 
                     {isRegionExpanded && (
-                      <div className="pl-4 border-l border-slate-100 dark:border-slate-800 space-y-1 mt-1">
+                      <div className="pl-3.5 border-l border-[#DCEAF2] dark:border-[#1F334A] space-y-1 mt-1 ml-2">
                         {operatorNames.map((operator) => {
                           const isActive = activeOperator === operator;
                           const isFocused = focusedRollbackOperator === operator;
@@ -159,17 +161,16 @@ export const RollbackCenter: React.FC = () => {
                               key={operator}
                               ref={el => { operatorBtnRefs.current[operator] = el; }}
                               onClick={() => setActiveOperator(operator)}
-                              className={`w-full flex items-center space-x-2 p-2 rounded-lg text-left text-xs font-bold transition-all ${
-                                isFocused
-                                  ? 'bg-orange-50 dark:bg-orange-600/20 text-orange-600 dark:text-orange-300 border border-orange-300 dark:border-orange-500/40 ring-1 ring-orange-400/30'
+                              className={`w-full flex items-center space-x-2 p-1.5 rounded-lg text-left text-xs font-medium transition-all ${isFocused
+                                  ? 'bg-[#E8A33B]/10 text-[#E8A33B] border border-[#E8A33B]/40 ring-1 ring-[#E8A33B]/30'
                                   : isActive
-                                  ? 'bg-blue-50 dark:bg-blue-600/20 text-blue-600 dark:text-cyan-300 border border-blue-100 dark:border-blue-500/30'
-                                  : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
-                              }`}
+                                    ? 'bg-[#EFF8FC] dark:bg-[#172437] text-[#1769AA] dark:text-[#A7D8F0] border border-[#A7D8F0] dark:border-[#1F334A]'
+                                    : 'text-[#4A657A] dark:text-[#8EA4B8] hover:text-[#142D43] dark:hover:text-[#F0F6FA] hover:bg-[#EFF8FC]/50 dark:hover:bg-[#172437]/50'
+                                }`}
                             >
-                              <Folder className={`w-3.5 h-3.5 ${isFocused ? 'text-orange-500' : isActive ? 'text-blue-500' : 'text-slate-400'}`} />
+                              <Folder className={`w-3.5 h-3.5 ${isFocused ? 'text-[#E8A33B]' : isActive ? 'text-[#1769AA]' : 'text-[#63798B]'}`} />
                               <span className="truncate">{operator}</span>
-                              {isFocused && <span className="ml-auto text-[9px] font-bold text-orange-600 dark:text-orange-400">←</span>}
+                              {isFocused && <span className="ml-auto text-[10px] font-semibold text-[#E8A33B]">←</span>}
                             </button>
                           );
                         })}
@@ -186,43 +187,42 @@ export const RollbackCenter: React.FC = () => {
         <div className="flex-1 space-y-4">
           {activeOperator ? (
             <div className="space-y-4">
-              <div className="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-sm flex items-center justify-between">
-                <h3 className="font-extrabold text-sm text-slate-900 dark:text-white flex items-center space-x-2">
-                  <RotateCcw className="w-4 h-4 text-orange-600 dark:text-orange-400" />
+              <div className="p-4 bg-white dark:bg-[#111C2B] border border-[#DCEAF2] dark:border-[#1F334A] rounded-xl shadow-sm flex items-center justify-between">
+                <h3 className="font-semibold text-sm text-[#142D43] dark:text-[#F0F6FA] flex items-center space-x-2">
+                  <RotateCcw className="w-4 h-4 text-[#1769AA] dark:text-[#A7D8F0]" />
                   <span>Restore Snapshots for {activeOperator}</span>
                 </h3>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 {activeSnapshots.map((snap) => (
-                  <div key={snap.id} className="p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl space-y-4 shadow-sm hover:border-orange-500/40 transition-all">
+                  <div key={snap.id} className="p-5 bg-white dark:bg-[#111C2B] border border-[#DCEAF2] dark:border-[#1F334A] rounded-xl space-y-3.5 shadow-sm hover:border-[#398FC2] transition-all">
                     <div className="flex items-center justify-between">
-                      <span className="font-extrabold text-sm text-slate-900 dark:text-white">{snap.operator}</span>
+                      <span className="font-semibold text-sm text-[#142D43] dark:text-[#F0F6FA]">{snap.operator}</span>
                       <div className="flex items-center space-x-2">
-                        <span className="px-2.5 py-0.5 text-[9px] font-mono font-bold rounded-full bg-orange-50 text-orange-700 border border-orange-200 dark:bg-orange-500/20 dark:text-orange-350 dark:border-orange-500/30">
+                        <span className="px-2.5 py-0.5 text-[10px] font-mono font-medium rounded-full bg-[#EFF8FC] text-[#1769AA] border border-[#A7D8F0] dark:bg-[#172437] dark:text-[#A7D8F0] dark:border-[#1F334A]">
                           {snap.versionNumber}
                         </span>
                         {snap.status && (
-                          <span className={`px-2 py-0.5 text-[9px] font-mono font-bold rounded-full border ${
-                            snap.status === 'Active Baseline'
-                              ? 'bg-emerald-50 text-emerald-700 border-emerald-250 dark:bg-emerald-500/10 dark:text-emerald-400'
-                              : 'bg-slate-50 text-slate-500 border-slate-200 dark:bg-slate-950 dark:text-slate-400'
-                          }`}>
+                          <span className={`px-2 py-0.5 text-[10px] font-mono font-medium rounded-full border ${snap.status === 'Active Baseline'
+                              ? 'bg-[#20A779]/10 text-[#20A779] border-[#20A779]/30'
+                              : 'bg-[#EFF8FC] text-[#63798B] border-[#DCEAF2] dark:bg-[#172437] dark:text-[#8EA4B8] dark:border-[#1F334A]'
+                            }`}>
                             {snap.status}
                           </span>
                         )}
                       </div>
                     </div>
 
-                    <p className="text-[11px] text-slate-650 dark:text-slate-350 font-mono leading-relaxed">{snap.comment}</p>
+                    <p className="text-xs text-[#4A657A] dark:text-[#8EA4B8] font-normal leading-relaxed">{snap.comment}</p>
 
-                    <div className="p-3 bg-slate-50 dark:bg-slate-950 rounded-2xl border border-slate-200 dark:border-slate-800 text-[10px] font-mono text-slate-600 dark:text-slate-450 space-y-1">
-                      <div>Active Config: <span className="text-slate-800 dark:text-slate-200 font-bold">{snap.activeConfiguration}</span></div>
-                      <div>Rollback Risk: <span className="text-emerald-600 dark:text-emerald-450 font-bold">{snap.rollbackRisk}</span></div>
+                    <div className="p-3 bg-[#EFF8FC] dark:bg-[#172437] rounded-lg border border-[#DCEAF2] dark:border-[#1F334A] text-xs font-mono text-[#4A657A] dark:text-[#8EA4B8] space-y-1">
+                      <div>Active Config: <span className="text-[#142D43] dark:text-[#F0F6FA] font-medium">{snap.activeConfiguration}</span></div>
+                      <div>Rollback Risk: <span className="text-[#20A779] font-medium">{snap.rollbackRisk}</span></div>
                     </div>
 
                     {rollbackError && executingId === null && (
-                      <div className="mt-1 p-2.5 bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 rounded-xl text-[10px] font-mono text-rose-600 dark:text-rose-400">
+                      <div className="mt-1 p-2.5 bg-[#D9535D]/10 border border-[#D9535D]/30 rounded-lg text-xs font-mono text-[#D9535D]">
                         ⚠ {rollbackError}
                       </div>
                     )}
@@ -230,7 +230,7 @@ export const RollbackCenter: React.FC = () => {
                       <button
                         onClick={() => handleRollback(snap.id)}
                         disabled={executingId === snap.id}
-                        className="px-4 py-2 bg-orange-600 hover:bg-orange-500 disabled:opacity-60 text-white text-[11px] font-bold rounded-xl shadow-md shadow-orange-600/20 transition-all flex items-center space-x-1.5"
+                        className="px-3.5 py-2 bg-[#1769AA] hover:bg-[#13568c] disabled:opacity-60 text-white text-xs font-medium rounded-lg shadow-sm transition-all flex items-center space-x-1.5"
                       >
                         <RotateCcw className={`w-3.5 h-3.5 ${executingId === snap.id ? 'animate-spin' : ''}`} />
                         <span>{executingId === snap.id ? 'Executing…' : 'Execute Emergency Rollback'}</span>
@@ -241,7 +241,7 @@ export const RollbackCenter: React.FC = () => {
               </div>
             </div>
           ) : (
-            <div className="p-16 text-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl text-slate-500 text-xs font-mono">
+            <div className="p-16 text-center bg-white dark:bg-[#111C2B] border border-[#DCEAF2] dark:border-[#1F334A] rounded-xl text-[#63798B] text-xs font-mono">
               Please select an operator from the left to view active rollback restore options.
             </div>
           )}

@@ -18,41 +18,39 @@ export const GlobalWorkflowTracker: React.FC = () => {
   };
 
   return (
-    <div className="w-full bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm sticky top-16 z-30 overflow-x-auto scrollbar-thin">
-      <div className="max-w-7xl mx-auto px-4 py-2.5 flex items-center space-x-1 sm:space-x-2 min-w-max">
+    <div className="w-full bg-white dark:bg-[#0E1726] border-b border-[#DCEAF2] dark:border-[#1F334A] shadow-[0_1px_3px_rgba(20,45,67,0.03)] sticky top-16 z-30 overflow-x-auto scrollbar-thin">
+      <div className="w-full px-4 sm:px-6 lg:px-8 py-2.5 flex items-center space-x-1 sm:space-x-2 min-w-max">
         {computedSteps.map((step, idx) => {
-          const isCurrent       = step.id === currentWorkflowStepId;
-          const isCompleted     = step.status === 'completed';
-          const isWaiting       = step.status === 'waiting';
-          const isRejected      = step.status === 'rejected';
+          const isCurrent = step.id === currentWorkflowStepId;
+          const isCompleted = step.status === 'completed';
+          const isWaiting = step.status === 'waiting';
+          const isRejected = step.status === 'rejected';
           const isNotApplicable = step.status === 'not_applicable';
 
           // Prerequisite gating: a step with unresolved prerequisites is locked.
           const prereqsMet = step.prerequisiteStepIds.every(id => isResolved(id));
-          const isLocked   = step.status === 'upcoming' && !prereqsMet;
+          const isLocked = step.status === 'upcoming' && !prereqsMet;
 
-          let badgeBg = 'bg-slate-100 dark:bg-slate-800 text-slate-500 border-slate-200 dark:border-slate-700';
+          let badgeBg = 'bg-[#EFF8FC] dark:bg-[#111C2B] text-[#63798B] dark:text-[#8EA4B8] border-[#DCEAF2] dark:border-[#1F334A]';
           let icon: React.ReactNode = <span className="font-mono text-[10px]">{step.id}</span>;
 
           if (isCurrent) {
-            badgeBg = 'bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-600/30 font-bold scale-105';
+            badgeBg = 'bg-[#1769AA] text-white border-[#1769AA] shadow-telecom font-bold scale-[1.02]';
             icon = <span className="font-mono text-[10px] font-bold">{step.id}</span>;
           } else if (isCompleted) {
-            badgeBg = 'bg-emerald-500 text-white border-emerald-500 font-bold';
+            badgeBg = 'bg-[#20A779] text-white border-[#20A779] font-bold';
             icon = <Check className="w-3.5 h-3.5 stroke-[3]" />;
           } else if (isNotApplicable) {
-            // Distinct visual: indigo/purple, MinusCircle icon.
-            // Step 11 (Audit) gets extra tooltip text "Live from ingest".
-            badgeBg = 'bg-indigo-500 text-white border-indigo-500 font-bold opacity-90';
+            badgeBg = 'bg-[#398FC2] text-white border-[#398FC2] font-bold opacity-90';
             icon = <MinusCircle className="w-3.5 h-3.5" />;
           } else if (isWaiting) {
-            badgeBg = 'bg-amber-500 text-white border-amber-500 font-bold';
+            badgeBg = 'bg-[#E8A33B] text-white border-[#E8A33B] font-bold';
             icon = <Clock className="w-3.5 h-3.5 animate-pulse" />;
           } else if (isRejected) {
-            badgeBg = 'bg-rose-600 text-white border-rose-600 font-bold';
+            badgeBg = 'bg-[#D9535D] text-white border-[#D9535D] font-bold';
             icon = <ShieldAlert className="w-3.5 h-3.5" />;
           } else if (isLocked) {
-            badgeBg = 'bg-slate-200 dark:bg-slate-700 text-slate-400 border-slate-300 dark:border-slate-600 opacity-60';
+            badgeBg = 'bg-[#EFF8FC] dark:bg-[#111C2B] text-[#63798B] dark:text-[#8EA4B8] border-[#DCEAF2] dark:border-[#1F334A] opacity-60';
             icon = <Lock className="w-3 h-3" />;
           }
 
@@ -60,14 +58,13 @@ export const GlobalWorkflowTracker: React.FC = () => {
           const tooltipSuffix = step.id === 11 && isCompleted
             ? ' — Live from ingest'
             : isNotApplicable && step.id === 10
-            ? ' — Standing capability, always available'
-            : isNotApplicable
-            ? ` — ${
-                step.id === 3 ? 'No prior version to compare' :
-                step.id === 4 ? 'No prior version to diff' :
-                step.id === 5 ? 'No diff to assess risk for' : 'Not applicable'
-              }`
-            : '';
+              ? ' — Standing capability, always available'
+              : isNotApplicable
+                ? ` — ${step.id === 3 ? 'No prior version to compare' :
+                  step.id === 4 ? 'No prior version to diff' :
+                    step.id === 5 ? 'No diff to assess risk for' : 'Not applicable'
+                }`
+                : '';
 
           const statusLabel = isLocked ? 'Locked (prerequisites pending)' : step.status;
 

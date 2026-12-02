@@ -44,9 +44,9 @@ function stepCircleClass(status: string) {
   switch (status) {
     case 'Approved': return 'bg-emerald-50 border-emerald-400 dark:bg-emerald-500/20 dark:border-emerald-500';
     case 'Rejected': return 'bg-red-50 border-red-400 dark:bg-red-500/20 dark:border-red-500';
-    case 'Pending':  return 'bg-amber-50 border-amber-400 dark:bg-amber-500/20 dark:border-amber-500 animate-pulse';
-    case 'Waiting':  return 'bg-slate-50 border-slate-300 dark:bg-slate-800 dark:border-slate-600';
-    default:         return 'bg-slate-50 border-slate-200 dark:bg-slate-800 dark:border-slate-700';
+    case 'Pending': return 'bg-amber-50 border-amber-400 dark:bg-amber-500/20 dark:border-amber-500 animate-pulse';
+    case 'Waiting': return 'bg-slate-50 border-slate-300 dark:bg-slate-800 dark:border-slate-600';
+    default: return 'bg-slate-50 border-slate-200 dark:bg-slate-800 dark:border-slate-700';
   }
 }
 
@@ -54,7 +54,7 @@ function stepSpineClass(status: string) {
   switch (status) {
     case 'Approved': return 'bg-emerald-200 dark:bg-emerald-500/40';
     case 'Rejected': return 'bg-red-200 dark:bg-red-500/40';
-    default:         return 'bg-slate-200 dark:bg-slate-700';
+    default: return 'bg-slate-200 dark:bg-slate-700';
   }
 }
 
@@ -62,9 +62,9 @@ function stepBadgeClass(status: string) {
   switch (status) {
     case 'Approved': return 'bg-emerald-100 text-emerald-700 border-emerald-200 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/30';
     case 'Rejected': return 'bg-red-100 text-red-700 border-red-200 dark:bg-red-500/20 dark:text-red-300 dark:border-red-500/30';
-    case 'Pending':  return 'bg-amber-100 text-amber-700 border-amber-200 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/30';
-    case 'Waiting':  return 'bg-slate-100 text-slate-500 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700';
-    default:         return 'bg-slate-100 text-slate-400 border-slate-200 dark:bg-slate-800 dark:text-slate-500 dark:border-slate-700';
+    case 'Pending': return 'bg-amber-100 text-amber-700 border-amber-200 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/30';
+    case 'Waiting': return 'bg-slate-100 text-slate-500 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700';
+    default: return 'bg-slate-100 text-slate-400 border-slate-200 dark:bg-slate-800 dark:text-slate-500 dark:border-slate-700';
   }
 }
 
@@ -89,7 +89,7 @@ const WorkflowTimelineStep: React.FC<WorkflowTimelineStepProps> = ({
   const wasDecidedByOther = (step.decided_by_email && step.approverEmail &&
     step.decided_by_email !== step.approverEmail);
 
-  const displayActorName  = step.decided_by_name  || step.approverName  || '—';
+  const displayActorName = step.decided_by_name || step.approverName || '—';
   const displayActorEmail = step.decided_by_email || step.approverEmail || '—';
 
   return (
@@ -105,12 +105,11 @@ const WorkflowTimelineStep: React.FC<WorkflowTimelineStepProps> = ({
       </div>
 
       {/* Step card */}
-      <div className={`flex-1 mb-5 rounded-xl border p-4 transition-all ${
-        step.status === 'Approved' ? 'bg-emerald-50/50 dark:bg-emerald-500/5 border-emerald-100 dark:border-emerald-500/20' :
-        step.status === 'Rejected' ? 'bg-red-50/60 dark:bg-red-500/10 border-red-200 dark:border-red-500/30' :
-        step.status === 'Pending'  ? 'bg-amber-50/50 dark:bg-amber-500/5 border-amber-100 dark:border-amber-500/20' :
-        'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800'
-      }`}>
+      <div className={`flex-1 mb-5 rounded-xl border p-4 transition-all ${step.status === 'Approved' ? 'bg-emerald-50/50 dark:bg-emerald-500/5 border-emerald-100 dark:border-emerald-500/20' :
+          step.status === 'Rejected' ? 'bg-red-50/60 dark:bg-red-500/10 border-red-200 dark:border-red-500/30' :
+            step.status === 'Pending' ? 'bg-amber-50/50 dark:bg-amber-500/5 border-amber-100 dark:border-amber-500/20' :
+              'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800'
+        }`}>
         {/* Step header */}
         <div className="flex items-center justify-between mb-2.5">
           <div className="flex items-center gap-2">
@@ -157,9 +156,8 @@ const WorkflowTimelineStep: React.FC<WorkflowTimelineStepProps> = ({
                 {wasDecidedByOther ? '⚡ Decided By (Override)' : 'Decided By'}
               </div>
               <div className="flex items-center gap-1.5">
-                <div className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 ${
-                  wasDecidedByOther ? 'bg-amber-100 dark:bg-amber-500/20' : 'bg-slate-100 dark:bg-slate-800'
-                }`}>
+                <div className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 ${wasDecidedByOther ? 'bg-amber-100 dark:bg-amber-500/20' : 'bg-slate-100 dark:bg-slate-800'
+                  }`}>
                   <User className={`w-2.5 h-2.5 ${wasDecidedByOther ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400'}`} />
                 </div>
                 <div>
@@ -181,25 +179,25 @@ const WorkflowTimelineStep: React.FC<WorkflowTimelineStepProps> = ({
 
         {/* Action area for pending steps */}
         {canAct && (
-          <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+          <div className="space-y-2 pt-2 border-t border-[#DCEAF2] dark:border-[#1F334A]">
             <textarea
               value={commentInput}
               onChange={e => setCommentInput(e.target.value)}
               placeholder="Add a comment (optional)…"
               rows={2}
-              className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-slate-700 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:border-purple-400 resize-none"
+              className="w-full px-3 py-2 text-xs bg-white dark:bg-[#111C2B] border border-[#DCEAF2] dark:border-[#1F334A] rounded-lg text-[#142D43] dark:text-[#F0F6FA] placeholder-[#63798B] focus:outline-none focus:border-[#1769AA] resize-none"
             />
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => onReject(chainId)}
-                className="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 text-rose-700 dark:text-rose-400 rounded-lg text-xs font-semibold flex items-center gap-1.5 border border-rose-200 dark:border-rose-500/30 transition-colors"
+                className="px-3 py-1.5 bg-[#D9535D]/10 hover:bg-[#D9535D]/20 text-[#D9535D] rounded-lg text-xs font-medium flex items-center gap-1.5 border border-[#D9535D]/30 transition-colors"
               >
                 <XCircle className="w-3.5 h-3.5" />
                 <span>Reject Step</span>
               </button>
               <button
                 onClick={() => onApprove(chainId)}
-                className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 shadow-md shadow-emerald-600/20 transition-colors"
+                className="px-3 py-1.5 bg-[#20A779] hover:bg-[#1b8c65] text-white rounded-lg text-xs font-medium flex items-center gap-1.5 shadow-sm transition-colors"
               >
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>Approve Step</span>
@@ -258,27 +256,27 @@ export const ApprovalWorkflow: React.FC = () => {
   const activeChain = approvalChains.find(c => c.id === activeModalChainId);
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6">
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#DCEAF2] dark:border-[#1F334A]">
         <div>
-          <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 rounded-xl bg-purple-100 text-purple-600 dark:bg-purple-500/20 dark:text-purple-400 flex items-center justify-center font-bold">
-              <CheckSquare className="w-5 h-5" />
+          <div className="flex items-center space-x-2.5">
+            <div className="w-8 h-8 rounded-lg bg-[#E4F2F9] dark:bg-[#172437] border border-[#A7D8F0] dark:border-[#1F334A] text-[#1769AA] dark:text-[#A7D8F0] flex items-center justify-center font-semibold">
+              <CheckSquare className="w-4 h-4" />
             </div>
-            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Dynamic Multi-Stage Approval Chain</h1>
+            <h1 className="text-xl font-bold text-[#142D43] dark:text-[#F0F6FA] tracking-tight">Dynamic Multi-Stage Approval Chain</h1>
             <HelpTooltip
               title="Approval Workflow"
               explanation="Enforces multi-role governance sign-off based on categories modified prior to network switch provisioning."
             />
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-xs text-[#4A657A] dark:text-[#8EA4B8] mt-1 ml-10.5">
             Multi-stage digital sign-off pipeline for wholesale roaming parameters.
-            <span className="ml-2 text-amber-500 font-medium">Rejected workflows are shown on the Rejected Items page.</span>
+            <span className="ml-2 text-[#E8A33B] font-medium">Rejected workflows are shown on the Rejected Items page.</span>
           </p>
         </div>
-        <div className="flex items-center space-x-2 px-3 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs shadow-sm">
-          <span className="text-slate-500">Your Signed Context:</span>
+        <div className="flex items-center space-x-2 px-3 py-1.5 bg-white dark:bg-[#111C2B] border border-[#DCEAF2] dark:border-[#1F334A] rounded-lg text-xs shadow-sm">
+          <span className="text-[#63798B] dark:text-[#8EA4B8]">Your Signed Context:</span>
           <RoleBadge role={activeRole} />
         </div>
       </div>
@@ -286,18 +284,18 @@ export const ApprovalWorkflow: React.FC = () => {
       {/* Empty state */}
       {approvalChains.length === 0 && (
         <div className="flex flex-col items-center justify-center py-20 gap-4">
-          <div className="w-16 h-16 rounded-full bg-emerald-50 dark:bg-emerald-500/20 flex items-center justify-center">
-            <CheckCircle2 className="w-8 h-8 text-emerald-500" />
+          <div className="w-14 h-14 rounded-full bg-[#20A779]/10 flex items-center justify-center">
+            <CheckCircle2 className="w-7 h-7 text-[#20A779]" />
           </div>
           <div className="text-center">
-            <div className="font-bold text-slate-700 dark:text-slate-200 mb-1">All caught up</div>
-            <div className="text-sm text-slate-400">No active or approved workflows to display. Rejected workflows appear under Rejected Items in the sidebar.</div>
+            <div className="font-semibold text-[#142D43] dark:text-[#F0F6FA] mb-1">All caught up</div>
+            <div className="text-xs text-[#63798B] dark:text-[#8EA4B8]">No active or approved workflows to display. Rejected workflows appear under Rejected Items in the sidebar.</div>
           </div>
         </div>
       )}
 
       {/* APPROVAL CARDS GRID */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {approvalChains.map((chain) => {
           const isFocused =
             (focusedApprovalDiffId && (chain as any).diffId
@@ -309,19 +307,18 @@ export const ApprovalWorkflow: React.FC = () => {
               key={chain.id}
               ref={el => { cardRefs.current[chain.id] = el; }}
               id={`approval-chain-${chain.id}`}
-              className={`p-5 bg-white dark:bg-slate-900 border-2 rounded-3xl transition-all shadow-md hover:shadow-xl hover:-translate-y-0.5 flex flex-col justify-between space-y-4 relative overflow-hidden group ${
-                isFocused
-                  ? 'border-purple-500 ring-2 ring-purple-400/40'
-                  : 'border-slate-200 dark:border-slate-800 hover:border-purple-500/40'
-              }`}
+              className={`p-5 bg-white dark:bg-[#111C2B] border rounded-xl transition-all shadow-sm hover:shadow-md flex flex-col justify-between space-y-4 relative overflow-hidden group ${isFocused
+                  ? 'border-[#1769AA] ring-2 ring-[#A7D8F0]/50'
+                  : 'border-[#DCEAF2] dark:border-[#1F334A] hover:border-[#398FC2]'
+                }`}
             >
-              <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-purple-600 to-indigo-500" />
+              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#1769AA] to-[#398FC2]" />
               {isFocused && (
-                <div className="absolute top-2.5 right-3 flex items-center space-x-1 px-2 py-1 bg-purple-600 text-white text-[9px] font-bold rounded-full shadow-md shadow-purple-600/30">
+                <div className="absolute top-2.5 right-3 flex items-center space-x-1 px-2.5 py-0.5 bg-[#1769AA] text-white text-[10px] font-medium rounded-full shadow-sm">
                   <span>↩ Jump from Diff Checker</span>
                   <button
                     onClick={(e) => { e.stopPropagation(); setFocusedApprovalDoc(null); setFocusedApprovalDiff(null); }}
-                    className="ml-1 hover:text-purple-200 transition-colors"
+                    className="ml-1 hover:text-[#A7D8F0] transition-colors"
                     title="Dismiss highlight"
                   >
                     <X className="w-2.5 h-2.5" />
@@ -330,21 +327,20 @@ export const ApprovalWorkflow: React.FC = () => {
               )}
               <div className="space-y-3 pt-1">
                 <div className="flex items-center justify-between">
-                  <span className="font-extrabold text-base text-slate-900 dark:text-white">{chain.operator}</span>
-                  <span className={`px-2.5 py-0.5 text-[10px] font-bold rounded-full border ${
-                    chain.status === 'Approved'
-                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/20 dark:text-emerald-300'
-                      : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/20 dark:text-amber-300'
-                  }`}>
+                  <span className="font-semibold text-sm text-[#142D43] dark:text-[#F0F6FA]">{chain.operator}</span>
+                  <span className={`px-2.5 py-0.5 text-[10px] font-medium rounded-full border ${chain.status === 'Approved'
+                      ? 'bg-[#20A779]/10 text-[#20A779] border-[#20A779]/30'
+                      : 'bg-[#E8A33B]/10 text-[#E8A33B] border-[#E8A33B]/30'
+                    }`}>
                     {chain.status}
                   </span>
                 </div>
 
-                <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">{chain.docTitle}</p>
+                <p className="text-xs font-normal text-[#4A657A] dark:text-[#8EA4B8]">{chain.docTitle}</p>
 
                 {/* DYNAMIC PIPELINE VISUALIZER */}
-                <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-                  <div className="text-[11px] font-mono text-slate-400 font-bold uppercase tracking-wider">{chain.steps.length}-Stage Authorization Sequence</div>
+                <div className="space-y-2 pt-2 border-t border-[#DCEAF2] dark:border-[#1F334A]">
+                  <div className="text-[11px] font-mono text-[#63798B] dark:text-[#8EA4B8] font-medium uppercase tracking-wider">{chain.steps.length}-Stage Authorization Sequence</div>
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     {chain.steps.map((step: any, idx: number) => {
                       const isApproved = step.status === 'Approved';
@@ -352,18 +348,17 @@ export const ApprovalWorkflow: React.FC = () => {
                       return (
                         <div
                           key={idx}
-                          className={`p-2 rounded-xl border text-[11px] font-mono flex items-center justify-between ${
-                            isApproved
-                              ? 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300 font-bold'
+                          className={`p-2 rounded-lg border text-[11px] font-mono flex items-center justify-between ${isApproved
+                              ? 'bg-[#20A779]/5 border-[#20A779]/30 text-[#20A779] font-medium'
                               : isRejected
-                              ? 'bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/30 text-red-600 dark:text-red-400 font-bold'
-                              : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-500'
-                          }`}
+                                ? 'bg-[#D9535D]/5 border-[#D9535D]/30 text-[#D9535D] font-medium'
+                                : 'bg-[#EFF8FC] dark:bg-[#172437] border-[#DCEAF2] dark:border-[#1F334A] text-[#63798B] dark:text-[#8EA4B8]'
+                            }`}
                         >
                           <span className="truncate">{step.label}</span>
-                          {isApproved ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 ml-1" />
-                           : isRejected ? <XCircle className="w-3.5 h-3.5 text-red-500 shrink-0 ml-1" />
-                           : <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0 ml-1" />}
+                          {isApproved ? <CheckCircle2 className="w-3.5 h-3.5 text-[#20A779] shrink-0 ml-1" />
+                            : isRejected ? <XCircle className="w-3.5 h-3.5 text-[#D9535D] shrink-0 ml-1" />
+                              : <Clock className="w-3.5 h-3.5 text-[#63798B] shrink-0 ml-1" />}
                         </div>
                       );
                     })}
@@ -372,13 +367,13 @@ export const ApprovalWorkflow: React.FC = () => {
               </div>
 
               {/* ACTION BUTTON */}
-              <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+              <div className="pt-3 border-t border-[#DCEAF2] dark:border-[#1F334A] flex justify-end">
                 <button
                   onClick={() => setActiveModalChainId(chain.id)}
-                  className="px-4 py-2 bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold rounded-xl shadow-md shadow-purple-600/20 transition-all flex items-center space-x-1.5"
+                  className="px-3.5 py-1.5 bg-[#1769AA] hover:bg-[#13568c] text-white text-xs font-medium rounded-lg shadow-sm transition-colors flex items-center space-x-1.5"
                   id={`view-workflow-btn-${chain.id}`}
                 >
-                  <Shield className="w-4 h-4" />
+                  <Shield className="w-3.5 h-3.5" />
                   <span>View Detailed Workflow</span>
                 </button>
               </div>
@@ -391,39 +386,39 @@ export const ApprovalWorkflow: React.FC = () => {
       {activeModalChainId && activeChain && (
         <div
           onClick={(e) => { if (e.target === e.currentTarget) setActiveModalChainId(null); }}
-          className="fixed inset-0 bg-slate-950/60 backdrop-blur-md z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-[#0B131E]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
         >
-          <div className="bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-3xl max-w-2xl w-full shadow-2xl relative animate-in fade-in zoom-in-95 duration-200 flex flex-col max-h-[92vh]">
+          <div className="bg-white dark:bg-[#111C2B] border border-[#DCEAF2] dark:border-[#1F334A] rounded-2xl max-w-2xl w-full shadow-2xl relative animate-in fade-in duration-200 flex flex-col max-h-[92vh]">
             {/* Modal header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800 shrink-0">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[#DCEAF2] dark:border-[#1F334A] shrink-0">
               <div className="flex items-center space-x-3">
-                <div className="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center">
-                  <Sparkles className="w-5 h-5" />
+                <div className="w-8 h-8 rounded-lg bg-[#EFF8FC] dark:bg-[#172437] text-[#1769AA] dark:text-[#A7D8F0] border border-[#A7D8F0] dark:border-[#1F334A] flex items-center justify-center">
+                  <Sparkles className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">Authorization Timeline</h3>
-                  <p className="text-[10px] text-slate-400 mt-0.5">
+                  <h3 className="text-sm font-semibold text-[#142D43] dark:text-[#F0F6FA]">Authorization Timeline</h3>
+                  <p className="text-[11px] text-[#4A657A] dark:text-[#8EA4B8] mt-0.5">
                     {activeChain.operator} · {activeChain.docTitle} · {activeChain.steps.length} step{activeChain.steps.length !== 1 ? 's' : ''}
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setActiveModalChainId(null)}
-                className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors"
+                className="p-1.5 text-[#63798B] hover:text-[#142D43] dark:hover:text-[#F0F6FA] hover:bg-[#EFF8FC] dark:hover:bg-[#172437] rounded-lg transition-colors"
                 title="Close modal"
                 id="workflow-modal-close"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Scrollable timeline body */}
             <div className="flex-1 overflow-y-auto px-6 pt-5 pb-4">
               {/* Context banner */}
-              <div className="mb-4 px-3 py-2 bg-purple-50 dark:bg-purple-500/10 border border-purple-100 dark:border-purple-500/20 rounded-xl text-[11px] text-purple-600 dark:text-purple-300 flex items-center gap-2">
+              <div className="mb-4 px-3 py-2 bg-[#EFF8FC] dark:bg-[#172437] border border-[#DCEAF2] dark:border-[#1F334A] rounded-lg text-xs text-[#1769AA] dark:text-[#A7D8F0] flex items-center gap-2">
                 <Shield className="w-3.5 h-3.5 flex-shrink-0" />
                 <span>
-                  Viewing as <strong>{activeRole}</strong>. 
+                  Viewing as <strong className="font-semibold text-[#142D43] dark:text-[#F0F6FA]">{activeRole}</strong>.
                   The <em>Assigned To</em> column shows the original routing; <em>Decided By</em> shows the real authenticated actor.
                 </span>
               </div>
@@ -448,10 +443,10 @@ export const ApprovalWorkflow: React.FC = () => {
             </div>
 
             {/* Modal footer */}
-            <div className="flex items-center justify-end px-6 py-3 border-t border-slate-100 dark:border-slate-800 shrink-0">
+            <div className="flex items-center justify-end px-6 py-3 border-t border-[#DCEAF2] dark:border-[#1F334A] shrink-0">
               <button
                 onClick={() => setActiveModalChainId(null)}
-                className="px-4 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold rounded-xl transition-colors"
+                className="px-4 py-2 bg-white hover:bg-[#EFF8FC] dark:bg-[#172437] dark:hover:bg-[#1F334A] border border-[#DCEAF2] dark:border-[#1F334A] text-[#142D43] dark:text-[#F0F6FA] text-xs font-medium rounded-lg transition-colors shadow-sm"
               >
                 Close
               </button>

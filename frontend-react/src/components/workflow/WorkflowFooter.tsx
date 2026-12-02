@@ -29,12 +29,12 @@ export const WorkflowFooter: React.FC = () => {
   const isContinueBlocked = currentStatus === 'upcoming' && selectedDocWorkflow !== null;
 
   return (
-    <div className="sticky bottom-0 z-40 w-full bg-white/95 dark:bg-slate-900/95 border-t border-slate-200 dark:border-slate-800 backdrop-blur-md shadow-2xl py-3.5 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+    <div className="sticky bottom-0 z-40 w-full bg-white/95 dark:bg-[#0E1726]/95 border-t border-[#DCEAF2] dark:border-[#1F334A] backdrop-blur-md shadow-[0_-2px_10px_rgba(20,45,67,0.04)] py-3 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
       {/* Bottom-left: Previous Step */}
       <button
         onClick={goToPrevStep}
         disabled={isFirstStep}
-        className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 dark:text-slate-200 text-xs font-bold rounded-2xl transition-all flex items-center space-x-2 border border-slate-200 dark:border-slate-700"
+        className="px-4 py-2 bg-[#EFF8FC] hover:bg-[#E4F2F9] dark:bg-[#111C2B] dark:hover:bg-[#172437] disabled:opacity-40 disabled:cursor-not-allowed text-[#142D43] dark:text-[#F0F6FA] text-xs font-semibold rounded-xl transition-all flex items-center space-x-2 border border-[#DCEAF2] dark:border-[#1F334A]"
       >
         <ArrowLeft className="w-4 h-4" />
         <span>Previous Step</span>
@@ -43,9 +43,9 @@ export const WorkflowFooter: React.FC = () => {
       {/* Middle: Save Draft */}
       <button
         onClick={() => alert('Workflow draft state saved successfully.')}
-        className="px-4 py-2.5 bg-slate-50 hover:bg-slate-100 dark:bg-slate-950 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold rounded-2xl transition-all flex items-center space-x-2 border border-slate-200 dark:border-slate-800"
+        className="px-4 py-2 bg-white hover:bg-[#EFF8FC] dark:bg-[#111C2B] dark:hover:bg-[#172437] text-[#1769AA] dark:text-[#A7D8F0] text-xs font-semibold rounded-xl transition-all flex items-center space-x-2 border border-[#DCEAF2] dark:border-[#1F334A]"
       >
-        <Save className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+        <Save className="w-4 h-4 text-[#1769AA] dark:text-[#43C6DB]" />
         <span className="hidden sm:inline">Save Draft</span>
       </button>
 
@@ -54,7 +54,7 @@ export const WorkflowFooter: React.FC = () => {
         onClick={goToNextStep}
         disabled={isContinueBlocked}
         title={isContinueBlocked ? 'Current step not yet resolved — cannot advance' : undefined}
-        className="px-6 py-3 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 disabled:from-slate-400 disabled:to-slate-500 disabled:cursor-not-allowed text-white text-xs font-black rounded-2xl shadow-lg shadow-blue-600/30 hover:shadow-xl hover:scale-105 disabled:scale-100 disabled:shadow-none transition-all flex items-center space-x-2"
+        className="px-5 py-2.5 bg-gradient-to-r from-[#1769AA] to-[#1E7DC5] hover:from-[#135A94] hover:to-[#1769AA] active:scale-[0.98] disabled:from-[#63798B] disabled:to-[#63798B] disabled:cursor-not-allowed text-white text-xs font-bold rounded-xl shadow-telecom hover:shadow transition-all flex items-center space-x-2"
       >
         <span>
           {isLastStep ? 'Finish Workflow' : `Continue to ${nextStep?.title || 'Next Step'}`}

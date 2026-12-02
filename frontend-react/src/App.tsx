@@ -58,9 +58,9 @@ const WORKFLOW_TABS = [
 ];
 
 export function App() {
-  const { 
-    activeTab, 
-    selectedDocId, 
+  const {
+    activeTab,
+    selectedDocId,
     setSelectedDocId,
     selectedModalDocId,
     setSelectedModalDocId,
@@ -172,19 +172,21 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans selection:bg-blue-600 selection:text-white">
+    <div className="min-h-screen bg-[#EFF8FC] dark:bg-[#0B131E] text-[#142D43] dark:text-[#F0F6FA] flex flex-col font-sans selection:bg-[#1769AA] selection:text-white">
       <div className="flex flex-1 min-h-screen">
         {/* Left Navigation Sidebar */}
         <Sidebar />
 
         {/* Right Main Content Area */}
-        <div className="flex-1 flex flex-col min-w-0 bg-slate-50 dark:bg-slate-950">
+        <div className="flex-1 flex flex-col min-w-0 bg-[#EFF8FC] dark:bg-[#0B131E]">
           <Topbar />
 
-          {/* Workflow Header Bar */}
-          <WorkflowHeaderBar title={getTabTitle(activeTab)} />
+          {/* Workflow Header Bar — only active on the 11 pipeline tabs */}
+          {WORKFLOW_TABS.includes(activeTab) && (
+            <WorkflowHeaderBar title={getTabTitle(activeTab)} />
+          )}
 
-          <main className="flex-1 overflow-y-auto bg-slate-50 dark:bg-slate-950 pb-8">
+          <main className="flex-1 overflow-y-auto bg-[#EFF8FC] dark:bg-[#0B131E] pb-8">
             {activeTab === 'dashboard' && <Dashboard />}
             {activeTab === 'workflow-viz' && <WorkflowVisualization />}
             {activeTab === 'documents' && <DocumentsView />}
@@ -280,52 +282,52 @@ const FloatingAICopilot = () => {
     <>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-6 right-6 w-14 h-14 bg-emerald-600 hover:bg-emerald-500 text-white rounded-full shadow-2xl flex items-center justify-center transition-transform hover:scale-110 z-50"
+        className="fixed bottom-6 right-6 w-12 h-12 bg-[#1769AA] hover:bg-[#13568c] text-white rounded-full shadow-lg flex items-center justify-center transition-transform hover:scale-105 z-50"
         title="Open AI Copilot"
       >
-        <Bot className="w-6 h-6" />
+        <Bot className="w-5 h-5" />
       </button>
 
       {isOpen && (
-        <div className="fixed bottom-24 right-6 w-80 sm:w-96 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl flex flex-col z-50 overflow-hidden">
-          <div className="bg-emerald-600 p-4 flex items-center justify-between text-white">
+        <div className="fixed bottom-22 right-6 w-80 sm:w-96 bg-white dark:bg-[#111C2B] border border-[#DCEAF2] dark:border-[#1F334A] rounded-2xl shadow-2xl flex flex-col z-50 overflow-hidden">
+          <div className="bg-[#1769AA] px-4 py-3 flex items-center justify-between text-white">
             <div className="flex items-center space-x-2">
-              <Bot className="w-5 h-5" />
-              <span className="font-bold">AI Roaming Copilot</span>
+              <Bot className="w-4 h-4 text-[#A7D8F0]" />
+              <span className="font-semibold text-xs tracking-wide">AI Roaming Copilot</span>
             </div>
-            <button onClick={() => setIsOpen(false)} className="hover:bg-emerald-500 p-1 rounded-lg">
+            <button onClick={() => setIsOpen(false)} className="hover:bg-white/10 p-1 rounded-lg transition-colors">
               <X className="w-4 h-4" />
             </button>
           </div>
-          
-          <div className="flex-1 h-80 p-4 overflow-y-auto space-y-3 bg-slate-50 dark:bg-slate-950">
+
+          <div className="flex-1 h-80 p-4 overflow-y-auto space-y-3 bg-[#EFF8FC]/50 dark:bg-[#0B131E]/50">
             {messages.map((msg, i) => (
               <div key={i} className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
-                <div className={`p-3 text-xs max-w-[85%] rounded-2xl ${msg.sender === 'user' ? 'bg-blue-600 text-white rounded-tr-none' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 rounded-tl-none'}`}>
+                <div className={`p-3 text-xs max-w-[85%] rounded-xl ${msg.sender === 'user' ? 'bg-[#1769AA] text-white rounded-tr-none' : 'bg-white dark:bg-[#111C2B] border border-[#DCEAF2] dark:border-[#1F334A] text-[#142D43] dark:text-[#F0F6FA] rounded-tl-none shadow-sm'}`}>
                   {msg.text}
                 </div>
               </div>
             ))}
             {loading && (
-              <div className="flex items-center space-x-2 text-xs text-slate-400">
-                <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-bounce" style={{ animationDelay: '0ms' }} />
-                <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-bounce" style={{ animationDelay: '150ms' }} />
-                <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-bounce" style={{ animationDelay: '300ms' }} />
+              <div className="flex items-center space-x-2 text-xs text-[#63798B]">
+                <div className="w-1.5 h-1.5 rounded-full bg-[#1769AA] animate-bounce" style={{ animationDelay: '0ms' }} />
+                <div className="w-1.5 h-1.5 rounded-full bg-[#1769AA] animate-bounce" style={{ animationDelay: '150ms' }} />
+                <div className="w-1.5 h-1.5 rounded-full bg-[#1769AA] animate-bounce" style={{ animationDelay: '300ms' }} />
               </div>
             )}
             <div ref={bottomRef} />
           </div>
 
-          <form onSubmit={handleSend} className="p-3 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center space-x-2">
+          <form onSubmit={handleSend} className="p-3 bg-white dark:bg-[#111C2B] border-t border-[#DCEAF2] dark:border-[#1F334A] flex items-center space-x-2">
             <input
               type="text"
               value={inputStr}
               onChange={e => setInputStr(e.target.value)}
               placeholder="Ask about an operator or document…"
               disabled={loading}
-              className="flex-1 px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-500 disabled:opacity-50"
+              className="flex-1 px-3 py-2 bg-[#EFF8FC] dark:bg-[#172437] border border-[#DCEAF2] dark:border-[#1F334A] rounded-lg text-xs text-[#142D43] dark:text-[#F0F6FA] placeholder-[#63798B] focus:outline-none focus:border-[#1769AA] disabled:opacity-50"
             />
-            <button type="submit" disabled={loading} className="p-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white rounded-xl">
+            <button type="submit" disabled={loading} className="p-2 bg-[#1769AA] hover:bg-[#13568c] disabled:opacity-50 text-white rounded-lg transition-colors">
               <Send className="w-4 h-4" />
             </button>
           </form>

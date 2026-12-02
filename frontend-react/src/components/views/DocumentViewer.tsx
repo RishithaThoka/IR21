@@ -11,11 +11,11 @@ import { EditFieldsModal } from '../modals/EditFieldsModal';
 
 // ── Domain colour palette ────────────────────────────────────────────────────
 const DOMAIN_COLORS: Record<string, string> = {
-  'General':           'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
-  'Routing (GT)':      'bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300',
-  'Security (IPsec)':  'bg-violet-100 text-violet-700 dark:bg-violet-900/50 dark:text-violet-300',
-  'Commercial (IOT)':  'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300',
-  'Network (Core)':    'bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300',
+  'General': 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
+  'Routing (GT)': 'bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300',
+  'Security (IPsec)': 'bg-violet-100 text-violet-700 dark:bg-violet-900/50 dark:text-violet-300',
+  'Commercial (IOT)': 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300',
+  'Network (Core)': 'bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300',
 };
 
 const domainColor = (domain: string): string =>
@@ -23,22 +23,22 @@ const domainColor = (domain: string): string =>
 
 // ── Source chip ──────────────────────────────────────────────────────────────
 const SOURCE_CHIP: Record<OwnerSource, { label: string; cls: string; icon?: React.ReactNode }> = {
-  auto:     { label: 'auto',    cls: 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400' },
-  catalog:  { label: 'catalog', cls: 'bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400', icon: <Star className="w-2.5 h-2.5 inline-block mr-0.5 fill-current" /> },
-  override: { label: 'override',cls: 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-400' },
-  fallback: { label: 'fallback',cls: 'bg-slate-200 text-slate-500 dark:bg-slate-700 dark:text-slate-400' },
+  auto: { label: 'auto', cls: 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400' },
+  catalog: { label: 'catalog', cls: 'bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400', icon: <Star className="w-2.5 h-2.5 inline-block mr-0.5 fill-current" /> },
+  override: { label: 'override', cls: 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-400' },
+  fallback: { label: 'fallback', cls: 'bg-slate-200 text-slate-500 dark:bg-slate-700 dark:text-slate-400' },
 };
 
 // ── Stage chip ───────────────────────────────────────────────────────────────
 const STAGE_CHIP: Record<string, { label: string; cls: string; dotCls: string }> = {
-  approved:           { label: 'Approved',       cls: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-900/20 dark:text-emerald-400 dark:border-emerald-700/40',     dotCls: 'bg-emerald-500' },
-  in_approval:        { label: 'In Approval',    cls: 'bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-900/20 dark:text-purple-400 dark:border-purple-700/40',         dotCls: 'bg-purple-500 animate-pulse' },
-  deploying:          { label: 'Deploying',      cls: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-900/20 dark:text-amber-400 dark:border-amber-700/40',              dotCls: 'bg-amber-500 animate-pulse' },
-  ready_for_approval: { label: 'Ready',          cls: 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-900/20 dark:text-blue-400 dark:border-blue-700/40',                    dotCls: 'bg-blue-500' },
-  running:            { label: 'Processing',     cls: 'bg-cyan-50 text-cyan-700 border-cyan-200 dark:bg-cyan-900/20 dark:text-cyan-400 dark:border-cyan-700/40',                    dotCls: 'bg-cyan-500 animate-pulse' },
-  deployed:           { label: 'Deployed',       cls: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-900/20 dark:text-emerald-400 dark:border-emerald-700/40',  dotCls: 'bg-emerald-500' },
-  failed:             { label: 'Failed',         cls: 'bg-red-50 text-red-700 border-red-200 dark:bg-red-900/20 dark:text-red-400 dark:border-red-700/40',                          dotCls: 'bg-red-500' },
-  rejected:           { label: 'Rejected',       cls: 'bg-red-50 text-red-700 border-red-200 dark:bg-red-900/20 dark:text-red-400 dark:border-red-700/40',                          dotCls: 'bg-red-500' },
+  approved: { label: 'Approved', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-900/20 dark:text-emerald-400 dark:border-emerald-700/40', dotCls: 'bg-emerald-500' },
+  in_approval: { label: 'In Approval', cls: 'bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-900/20 dark:text-purple-400 dark:border-purple-700/40', dotCls: 'bg-purple-500 animate-pulse' },
+  deploying: { label: 'Deploying', cls: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-900/20 dark:text-amber-400 dark:border-amber-700/40', dotCls: 'bg-amber-500 animate-pulse' },
+  ready_for_approval: { label: 'Ready', cls: 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-900/20 dark:text-blue-400 dark:border-blue-700/40', dotCls: 'bg-blue-500' },
+  running: { label: 'Processing', cls: 'bg-cyan-50 text-cyan-700 border-cyan-200 dark:bg-cyan-900/20 dark:text-cyan-400 dark:border-cyan-700/40', dotCls: 'bg-cyan-500 animate-pulse' },
+  deployed: { label: 'Deployed', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-900/20 dark:text-emerald-400 dark:border-emerald-700/40', dotCls: 'bg-emerald-500' },
+  failed: { label: 'Failed', cls: 'bg-red-50 text-red-700 border-red-200 dark:bg-red-900/20 dark:text-red-400 dark:border-red-700/40', dotCls: 'bg-red-500' },
+  rejected: { label: 'Rejected', cls: 'bg-red-50 text-red-700 border-red-200 dark:bg-red-900/20 dark:text-red-400 dark:border-red-700/40', dotCls: 'bg-red-500' },
 };
 
 // Derive display label for each approval step (addresses Addition #2)
@@ -237,10 +237,10 @@ const StepTracker: React.FC<StepTrackerProps> = ({ steps, userHasPendingAction, 
     switch (status) {
       case 'approved': return 'bg-emerald-500 border-emerald-500 text-white';
       case 'rejected': return 'bg-red-500 border-red-500 text-white';
-      case 'pending':  return 'bg-purple-500 border-purple-500 text-white animate-pulse';
-      case 'waiting':  return 'bg-slate-200 border-slate-300 text-slate-500 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-400';
-      case 'skipped':  return 'bg-slate-100 border-slate-200 text-slate-400 dark:bg-slate-800 dark:border-slate-700';
-      default:         return 'bg-slate-200 border-slate-300 text-slate-500 dark:bg-slate-700 dark:border-slate-600';
+      case 'pending': return 'bg-purple-500 border-purple-500 text-white animate-pulse';
+      case 'waiting': return 'bg-slate-200 border-slate-300 text-slate-500 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-400';
+      case 'skipped': return 'bg-slate-100 border-slate-200 text-slate-400 dark:bg-slate-800 dark:border-slate-700';
+      default: return 'bg-slate-200 border-slate-300 text-slate-500 dark:bg-slate-700 dark:border-slate-600';
     }
   };
 
@@ -248,10 +248,10 @@ const StepTracker: React.FC<StepTrackerProps> = ({ steps, userHasPendingAction, 
     switch (status) {
       case 'approved': return 'APPROVED';
       case 'rejected': return 'REJECTED';
-      case 'pending':  return 'PENDING';
-      case 'waiting':  return 'WAITING';
-      case 'skipped':  return 'SKIPPED';
-      default:         return 'WAITING';
+      case 'pending': return 'PENDING';
+      case 'waiting': return 'WAITING';
+      case 'skipped': return 'SKIPPED';
+      default: return 'WAITING';
     }
   };
 
@@ -313,8 +313,8 @@ const StepTracker: React.FC<StepTrackerProps> = ({ steps, userHasPendingAction, 
                     {/* Status indicator */}
                     <div className={`w-11 h-11 rounded-full border-2 flex items-center justify-center text-[10px] font-bold flex-shrink-0 ${stepStatusStyle(step.status)}`}>
                       {step.status === 'approved' ? <CheckCircle2 className="w-4 h-4" /> :
-                       step.status === 'rejected' ? <X className="w-4 h-4" /> :
-                       <span>{idx + 1}</span>}
+                        step.status === 'rejected' ? <X className="w-4 h-4" /> :
+                          <span>{idx + 1}</span>}
                     </div>
 
                     <div className="flex-1 bg-slate-50 dark:bg-slate-800/50 rounded-xl p-3 border border-slate-100 dark:border-slate-800">
@@ -345,12 +345,11 @@ const StepTracker: React.FC<StepTrackerProps> = ({ steps, userHasPendingAction, 
                             </p>
                           )}
                         </div>
-                        <span className={`text-[9px] font-bold font-mono px-2 py-0.5 rounded-full flex-shrink-0 ${
-                          step.status === 'approved' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400' :
+                        <span className={`text-[9px] font-bold font-mono px-2 py-0.5 rounded-full flex-shrink-0 ${step.status === 'approved' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400' :
                           step.status === 'rejected' ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400' :
-                          step.status === 'pending'  ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400' :
-                          'bg-slate-100 text-slate-500 dark:bg-slate-700 dark:text-slate-400'
-                        }`}>
+                            step.status === 'pending' ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400' :
+                              'bg-slate-100 text-slate-500 dark:bg-slate-700 dark:text-slate-400'
+                          }`}>
                           {stepStatusLabel(step.status)}
                         </span>
                       </div>
@@ -396,10 +395,10 @@ const FieldTable: React.FC<FieldTableProps> = ({ entries, totalCount }) => {
 
   const filteredBySearch = search.trim()
     ? entries.filter(e =>
-        e.label.toLowerCase().includes(search.toLowerCase()) ||
-        e.path.toLowerCase().includes(search.toLowerCase()) ||
-        e.value.toLowerCase().includes(search.toLowerCase())
-      )
+      e.label.toLowerCase().includes(search.toLowerCase()) ||
+      e.path.toLowerCase().includes(search.toLowerCase()) ||
+      e.value.toLowerCase().includes(search.toLowerCase())
+    )
     : null; // null = use section grouping
 
   return (
@@ -512,9 +511,8 @@ interface ToastProps { message: string; type: 'success' | 'error'; onClose: () =
 const Toast: React.FC<ToastProps> = ({ message, type, onClose }) => {
   useEffect(() => { const t = setTimeout(onClose, 5000); return () => clearTimeout(t); }, [onClose]);
   return (
-    <div className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] flex items-center space-x-3 px-5 py-3 rounded-2xl shadow-2xl text-sm font-semibold ${
-      type === 'success' ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white'
-    }`}>
+    <div className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] flex items-center space-x-3 px-5 py-3 rounded-2xl shadow-2xl text-sm font-semibold ${type === 'success' ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white'
+      }`}>
       {type === 'success' ? <CheckCircle2 className="w-4 h-4" /> : <AlertTriangle className="w-4 h-4" />}
       <span>{message}</span>
       <button onClick={onClose}><X className="w-3.5 h-3.5" /></button>
@@ -650,7 +648,7 @@ export const DocumentViewer: React.FC = () => {
   const docType = docFields.document?.doc_type || doc?.docType || 'Document';
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-5">
+    <div className="w-full p-4 sm:p-6 lg:p-8 space-y-5">
       {/* Breadcrumb + actions */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center space-x-2 text-xs text-slate-500 dark:text-slate-400">
@@ -699,25 +697,25 @@ export const DocumentViewer: React.FC = () => {
       </div>
 
       {/* Header card */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex items-center justify-between">
+      <div className="bg-white dark:bg-[#111C2B] border border-[#DCEAF2] dark:border-[#1F334A] rounded-xl p-5 flex items-center justify-between shadow-sm">
         <div className="flex items-center space-x-4">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center shadow-md shadow-blue-500/20">
-            <FileText className="w-6 h-6 text-white" />
+          <div className="w-10 h-10 rounded-lg bg-[#E4F2F9] dark:bg-[#172437] border border-[#A7D8F0] dark:border-[#1F334A] text-[#1769AA] dark:text-[#A7D8F0] flex items-center justify-center">
+            <FileText className="w-5 h-5" />
           </div>
           <div>
-            <h1 className="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">{operatorName}</h1>
+            <h1 className="text-base font-semibold text-[#142D43] dark:text-[#F0F6FA] tracking-tight">{operatorName}</h1>
             <div className="flex items-center space-x-2 mt-0.5">
-              <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">{docType}</span>
-              <span className="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600" />
-              <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">v{docFields.version_number}</span>
-              <span className="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600" />
-              <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">{entries.length} fields</span>
+              <span className="text-xs text-[#63798B] dark:text-[#8EA4B8] font-mono">{docType}</span>
+              <span className="w-1 h-1 rounded-full bg-[#DCEAF2] dark:bg-[#1F334A]" />
+              <span className="text-xs text-[#63798B] dark:text-[#8EA4B8] font-mono">v{docFields.version_number}</span>
+              <span className="w-1 h-1 rounded-full bg-[#DCEAF2] dark:bg-[#1F334A]" />
+              <span className="text-xs text-[#63798B] dark:text-[#8EA4B8] font-mono">{entries.length} fields</span>
             </div>
           </div>
         </div>
         <button
           onClick={() => fetchDocFields(selectedDocId)}
-          className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors"
+          className="p-2 text-[#63798B] hover:text-[#142D43] dark:hover:text-[#F0F6FA] hover:bg-[#EFF8FC] dark:hover:bg-[#172437] rounded-lg transition-colors"
           title="Refresh"
         >
           <RefreshCw className="w-4 h-4" />

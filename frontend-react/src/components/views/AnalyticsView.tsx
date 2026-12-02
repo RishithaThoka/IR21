@@ -14,62 +14,70 @@ const SLA_METRICS = [
 
 export const AnalyticsView: React.FC = () => {
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6">
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#DCEAF2] dark:border-[#1F334A]">
         <div>
-          <div className="flex items-center space-x-2">
-            <BarChart3 className="w-6 h-6 text-blue-600 dark:text-cyan-400" />
-            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Analytics & Roaming SLA Metrics</h1>
+          <div className="flex items-center space-x-2.5">
+            <div className="w-8 h-8 rounded-lg bg-[#E4F2F9] dark:bg-[#172437] border border-[#A7D8F0] dark:border-[#1F334A] text-[#1769AA] dark:text-[#A7D8F0] flex items-center justify-center font-semibold">
+              <BarChart3 className="w-4 h-4" />
+            </div>
+            <h1 className="text-xl font-bold text-[#142D43] dark:text-[#F0F6FA] tracking-tight">Analytics & Roaming SLA Metrics</h1>
             <HelpTooltip
               title="Analytics & SLAs"
               explanation="Performance dashboard tracking IR.21 XML parsing speeds, delta resolution turnaround times, and 99.98% GSMA SLA compliance metrics."
             />
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Interconnect SLA compliance performance & delta resolution speed.</p>
+          <p className="text-xs text-[#4A657A] dark:text-[#8EA4B8] mt-1 ml-10.5">Interconnect SLA compliance performance & delta resolution speed.</p>
         </div>
       </div>
 
       {/* METRIC CARDS */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-        <div className="p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl space-y-2 shadow-sm">
-          <div className="flex items-center justify-between text-slate-400">
-            <span className="text-xs font-bold text-slate-800 dark:text-slate-300">GSMA IR.21 SLA Compliance</span>
-            <Activity className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div className="p-5 bg-white dark:bg-[#111C2B] border border-[#DCEAF2] dark:border-[#1F334A] rounded-xl space-y-2 shadow-sm hover:border-[#398FC2] transition-all">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-medium text-[#4A657A] dark:text-[#8EA4B8]">GSMA IR.21 SLA Compliance</span>
+            <div className="w-7 h-7 rounded-lg bg-[#20A779]/10 text-[#20A779] flex items-center justify-center">
+              <Activity className="w-4 h-4" />
+            </div>
           </div>
-          <div className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">99.98%</div>
-          <div className="text-[11px] text-slate-500 dark:text-slate-400">Zero signalling downtime during updates</div>
+          <div className="text-xl font-bold text-[#142D43] dark:text-[#F0F6FA]">99.98%</div>
+          <div className="text-[11px] text-[#20A779] font-medium">Zero signalling downtime during updates</div>
         </div>
 
-        <div className="p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl space-y-2 shadow-sm">
-          <div className="flex items-center justify-between text-slate-400">
-            <span className="text-xs font-bold text-slate-800 dark:text-slate-300">Average Delta Resolution</span>
-            <TrendingUp className="w-4 h-4 text-blue-600 dark:text-cyan-400" />
+        <div className="p-5 bg-white dark:bg-[#111C2B] border border-[#DCEAF2] dark:border-[#1F334A] rounded-xl space-y-2 shadow-sm hover:border-[#398FC2] transition-all">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-medium text-[#4A657A] dark:text-[#8EA4B8]">Average Delta Resolution</span>
+            <div className="w-7 h-7 rounded-lg bg-[#EFF8FC] dark:bg-[#172437] text-[#1769AA] dark:text-[#A7D8F0] flex items-center justify-center">
+              <TrendingUp className="w-4 h-4" />
+            </div>
           </div>
-          <div className="text-2xl font-extrabold text-blue-600 dark:text-cyan-400">12.4 Mins</div>
-          <div className="text-[11px] text-slate-500 dark:text-slate-400">Accelerated from 5 days down to minutes</div>
+          <div className="text-xl font-bold text-[#142D43] dark:text-[#F0F6FA]">12.4 Mins</div>
+          <div className="text-[11px] text-[#4A657A] dark:text-[#8EA4B8] font-normal">Accelerated from 5 days down to minutes</div>
         </div>
 
-        <div className="p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl space-y-2 shadow-sm">
-          <div className="flex items-center justify-between text-slate-400">
-            <span className="text-xs font-bold text-slate-800 dark:text-slate-300">Auto-Validated Parameters</span>
-            <CheckCircle2 className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+        <div className="p-5 bg-white dark:bg-[#111C2B] border border-[#DCEAF2] dark:border-[#1F334A] rounded-xl space-y-2 shadow-sm hover:border-[#398FC2] transition-all">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-medium text-[#4A657A] dark:text-[#8EA4B8]">Auto-Validated Parameters</span>
+            <div className="w-7 h-7 rounded-lg bg-[#E4F2F9] dark:bg-[#172437] text-[#398FC2] flex items-center justify-center">
+              <CheckCircle2 className="w-4 h-4" />
+            </div>
           </div>
-          <div className="text-2xl font-extrabold text-purple-600 dark:text-purple-400">1,420 / mo</div>
-          <div className="text-[11px] text-slate-500 dark:text-slate-400">AI auto-parsing accuracy: 99.9%</div>
+          <div className="text-xl font-bold text-[#142D43] dark:text-[#F0F6FA]">1,420 <span className="text-xs font-normal text-[#63798B]">/ mo</span></div>
+          <div className="text-[11px] text-[#4A657A] dark:text-[#8EA4B8] font-normal">AI auto-parsing accuracy: 99.9%</div>
         </div>
       </div>
 
       {/* SLA BAR CHART */}
-      <div className="p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl space-y-4 shadow-sm">
-        <h3 className="text-sm font-bold text-slate-900 dark:text-white">Monthly Parameter Deltas Processed</h3>
-        <div className="h-64 w-full">
+      <div className="p-5 bg-white dark:bg-[#111C2B] border border-[#DCEAF2] dark:border-[#1F334A] rounded-xl space-y-4 shadow-sm">
+        <h3 className="text-sm font-semibold text-[#142D43] dark:text-[#F0F6FA]">Monthly Parameter Deltas Processed</h3>
+        <div className="h-64 w-full pt-2">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={SLA_METRICS}>
-              <XAxis dataKey="month" stroke="#64748b" fontSize={12} tickLine={false} />
-              <YAxis stroke="#64748b" fontSize={12} tickLine={false} />
-              <Tooltip contentStyle={{ backgroundColor: '#ffffff', borderColor: '#e2e8f0', borderRadius: '0.75rem', fontSize: '12px', color: '#0f172a' }} />
-              <Bar dataKey="diffCount" fill="#0066FF" radius={[6, 6, 0, 0]} name="Deltas Resolved" />
+              <XAxis dataKey="month" stroke="#63798B" fontSize={11} tickLine={false} />
+              <YAxis stroke="#63798B" fontSize={11} tickLine={false} />
+              <Tooltip contentStyle={{ backgroundColor: '#ffffff', borderColor: '#DCEAF2', borderRadius: '0.5rem', fontSize: '11px', color: '#142D43', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }} />
+              <Bar dataKey="diffCount" fill="#1769AA" radius={[4, 4, 0, 0]} name="Deltas Resolved" />
             </BarChart>
           </ResponsiveContainer>
         </div>

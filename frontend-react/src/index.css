@@ -2,9 +2,43 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  /* Design System: Glacier & Telecom Blue Theme */
+  --color-glacier-primary: #A7D8F0;
+  --color-glacier-deep: #398FC2;
+  --color-telecom-blue: #1769AA;
+  --color-ice-bg: #EFF8FC;
+  --color-soft-surface: #E4F2F9;
+  --color-card-bg: #FFFFFF;
+  --color-text-primary: #142D43;
+  --color-text-secondary: #63798B;
+  --color-border: #DCEAF2;
+  --color-success: #20A779;
+  --color-warning: #E8A33B;
+  --color-critical: #D9535D;
+  --color-accent-cyan: #43C6DB;
+}
+
+.dark {
+  --color-glacier-primary: #A7D8F0;
+  --color-glacier-deep: #4FA3D9;
+  --color-telecom-blue: #2684CF;
+  --color-ice-bg: #0B131E;
+  --color-soft-surface: #111C2B;
+  --color-card-bg: #111C2B;
+  --color-text-primary: #F0F6FA;
+  --color-text-secondary: #8EA4B8;
+  --color-border: #1F334A;
+  --color-success: #28C28D;
+  --color-warning: #F0B14A;
+  --color-critical: #E3646D;
+  --color-accent-cyan: #56D6EB;
+}
+
 @layer base {
   body {
-    @apply bg-slate-50 text-slate-900 font-sans antialiased;
+    @apply bg-[#EFF8FC] dark:bg-[#0B131E] text-[#142D43] dark:text-[#F0F6FA] font-sans antialiased;
+    letter-spacing: -0.011em;
   }
 }
 
@@ -15,66 +49,191 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(241, 245, 249, 0.8);
+  background: rgba(220, 234, 242, 0.4);
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: rgba(17, 28, 43, 0.5);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.6);
+  background: rgba(99, 121, 139, 0.35);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 102, 255, 0.8);
+  background: rgba(23, 105, 170, 0.7);
 }
 
-/* Custom Glassmorphism - Light Mode */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
+/* Enterprise Card Styles */
+.glacier-card {
+  background-color: #FFFFFF;
+  border: 1px solid #DCEAF2;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(20, 45, 67, 0.04), 0 4px 12px rgba(20, 45, 67, 0.02);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.glass-panel-hover {
-  transition: all 0.25s ease;
-}
-.glass-panel-hover:hover {
-  border-color: rgba(0, 102, 255, 0.4);
-  box-shadow: 0 8px 30px rgba(0, 102, 255, 0.08);
-  transform: translateY(-2px);
+.dark .glacier-card {
+  background-color: #111C2B;
+  border-color: #1F334A;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-/* Glowing Edges */
-.glow-border-active {
-  box-shadow: 0 0 15px rgba(0, 102, 255, 0.25), inset 0 0 10px rgba(0, 102, 255, 0.05);
-  border-color: #0066FF !important;
+.glacier-card-hover:hover {
+  border-color: #A7D8F0;
+  box-shadow: 0 4px 14px rgba(23, 105, 170, 0.08);
+  transform: translateY(-1.5px);
+}
+
+.dark .glacier-card-hover:hover {
+  border-color: #398FC2;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* Primary Telecom Button */
+.btn-telecom {
+  background: linear-gradient(135deg, #1769AA 0%, #135A94 100%);
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(23, 105, 170, 0.25);
+}
+
+.btn-telecom:hover {
+  background: linear-gradient(135deg, #1A75BC 0%, #1769AA 100%);
+  box-shadow: 0 4px 12px rgba(23, 105, 170, 0.35);
+  transform: translateY(-0.5px);
+}
+
+.btn-telecom:active {
+  transform: scale(0.98);
 }
 
 /* React Flow custom styling */
 .react-flow__node {
-  border-radius: 0.75rem;
+  border-radius: 10px;
   padding: 0;
   font-family: inherit;
 }
 
 .react-flow__controls {
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-  border-radius: 0.5rem;
-  border: 1px solid rgba(226, 232, 240, 0.8);
-  background: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(20, 45, 67, 0.08);
+  border-radius: 8px;
+  border: 1px solid #DCEAF2;
+  background: #FFFFFF !important;
+}
+
+.dark .react-flow__controls {
+  background: #111C2B !important;
+  border-color: #1F334A !important;
 }
 
 .react-flow__controls-button {
   background: transparent !important;
-  border-bottom: 1px solid rgba(226, 232, 240, 0.8) !important;
-  color: #475569 !important;
+  border-bottom: 1px solid #DCEAF2 !important;
+  color: #63798B !important;
+}
+
+.dark .react-flow__controls-button {
+  border-bottom: 1px solid #1F334A !important;
+  color: #8EA4B8 !important;
 }
 
 .react-flow__controls-button:hover {
-  background: rgba(0, 102, 255, 0.1) !important;
-  color: #0066FF !important;
+  background: #EFF8FC !important;
+  color: #1769AA !important;
+}
+
+.dark .react-flow__controls-button:hover {
+  background: #172437 !important;
+  color: #A7D8F0 !important;
 }
 
 .react-flow__attribution {
   display: none !important;
+}
+
+/* Global Theme Propagation for Design System Tokens */
+.border-slate-200 {
+  border-color: #DCEAF2 !important;
+}
+
+.dark .dark\:border-slate-800 {
+  border-color: #1F334A !important;
+}
+
+.border-slate-100 {
+  border-color: #E8F2F8 !important;
+}
+
+.dark .dark\:border-slate-900 {
+  border-color: #172437 !important;
+}
+
+.bg-slate-50 {
+  background-color: #EFF8FC !important;
+}
+
+.dark .dark\:bg-slate-950 {
+  background-color: #0B131E !important;
+}
+
+.dark .dark\:bg-slate-900 {
+  background-color: #111C2B !important;
+}
+
+/* Primary Telecom Buttons Across Modules */
+button.bg-blue-600,
+a.bg-blue-600 {
+  background: linear-gradient(135deg, #1769AA 0%, #135A94 100%) !important;
+  box-shadow: 0 2px 8px rgba(23, 105, 170, 0.25) !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+button.bg-blue-600:hover,
+a.bg-blue-600:hover {
+  background: linear-gradient(135deg, #1A75BC 0%, #1769AA 100%) !important;
+  box-shadow: 0 4px 14px rgba(23, 105, 170, 0.35) !important;
+  transform: translateY(-0.5px);
+}
+
+button.bg-blue-600:active,
+a.bg-blue-600:active {
+  transform: scale(0.98);
+}
+
+/* Card Hover Elevation */
+.rounded-3xl,
+.rounded-2xl {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+/* Smooth Focus Ring Animation */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none !important;
+  border-color: #1769AA !important;
+  box-shadow: 0 0 0 2px rgba(167, 216, 240, 0.45) !important;
+}
+
+.dark input:focus,
+.dark select:focus,
+.dark textarea:focus {
+  border-color: #398FC2 !important;
+  box-shadow: 0 0 0 2px rgba(23, 105, 170, 0.4) !important;
+}
+
+/* Accessibility: Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

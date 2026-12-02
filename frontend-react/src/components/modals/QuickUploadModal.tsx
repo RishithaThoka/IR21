@@ -51,35 +51,35 @@ export const QuickUploadModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-md z-50 flex items-center justify-center p-4">
-      <div className="bg-white border border-slate-200 dark:bg-slate-900 dark:border-slate-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl relative z-50 animate-in fade-in zoom-in-95 duration-200">
-        <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-2xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800 flex items-center justify-center">
-              <Upload className="w-5 h-5" />
+    <div className="fixed inset-0 bg-[#0B131E]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div className="bg-white border border-[#DCEAF2] dark:bg-[#111C2B] dark:border-[#1F334A] rounded-2xl max-w-lg w-full p-6 shadow-2xl relative z-50 animate-in fade-in duration-200">
+        <div className="flex items-center justify-between pb-3 border-b border-[#DCEAF2] dark:border-[#1F334A]">
+          <div className="flex items-center space-x-2.5">
+            <div className="w-8 h-8 rounded-lg bg-[#E4F2F9] dark:bg-[#172437] text-[#1769AA] dark:text-[#A7D8F0] border border-[#A7D8F0] dark:border-[#1F334A] flex items-center justify-center">
+              <Upload className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Manual Ingest / IR.21 XML Upload</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Process GSMA roaming data into Difference Checker</p>
+              <h3 className="text-sm font-semibold text-[#142D43] dark:text-[#F0F6FA]">Manual Ingest / IR.21 XML Upload</h3>
+              <p className="text-xs text-[#4A657A] dark:text-[#8EA4B8]">Process GSMA roaming data into Difference Checker</p>
             </div>
           </div>
           <button
             onClick={() => setQuickUploadOpen(false)}
-            className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="text-[#63798B] hover:text-[#142D43] dark:hover:text-[#F0F6FA] p-1.5 rounded-lg hover:bg-[#EFF8FC] dark:hover:bg-[#172437] transition-colors"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4 my-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Document Title (Optional)</label>
+            <label className="block text-xs font-medium text-[#142D43] dark:text-[#F0F6FA] mb-1">Document Title (Optional)</label>
             <input
               type="text"
               value={docTitle}
               onChange={(e) => setDocTitle(e.target.value)}
               placeholder="e.g. Inbound IR.21 XML Baseline"
-              className="w-full px-3.5 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-100 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+              className="w-full px-3 py-2 bg-[#EFF8FC] dark:bg-[#172437] border border-[#DCEAF2] dark:border-[#1F334A] rounded-lg text-xs text-[#142D43] dark:text-[#F0F6FA] placeholder-[#63798B] focus:border-[#1769AA] focus:outline-none"
             />
           </div>
 
@@ -96,42 +96,42 @@ export const QuickUploadModal: React.FC = () => {
             onClick={() => fileInputRef.current?.click()}
             onDragOver={(e) => e.preventDefault()}
             onDrop={handleDrop}
-            className="border-2 border-dashed border-slate-300 dark:border-slate-800 hover:border-blue-500 rounded-2xl p-6 text-center bg-slate-50/80 dark:bg-slate-950/50 transition-all cursor-pointer group"
+            className="border-2 border-dashed border-[#DCEAF2] dark:border-[#1F334A] hover:border-[#398FC2] rounded-xl p-6 text-center bg-[#EFF8FC]/40 dark:bg-[#172437]/30 transition-all cursor-pointer group"
           >
-            <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
-              <FileUp className="w-6 h-6" />
+            <div className="w-10 h-10 rounded-lg bg-[#E4F2F9] dark:bg-[#172437] border border-[#A7D8F0] dark:border-[#1F334A] text-[#1769AA] dark:text-[#A7D8F0] flex items-center justify-center mx-auto mb-2 group-hover:scale-105 transition-transform">
+              <FileUp className="w-5 h-5" />
             </div>
 
             {selectedFile ? (
               <div>
-                <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center justify-center space-x-1">
+                <p className="text-xs font-semibold text-[#20A779] flex items-center justify-center space-x-1">
                   <CheckCircle2 className="w-4 h-4 mr-1" />
                   <span>Selected: {selectedFile.name} ({(selectedFile.size / 1024).toFixed(1)} KB)</span>
                 </p>
-                <p className="text-[11px] text-slate-500 mt-1">Click to choose a different file</p>
+                <p className="text-[11px] text-[#63798B] mt-1">Click to choose a different file</p>
               </div>
             ) : (
               <div>
-                <p className="text-xs font-bold text-slate-800 dark:text-slate-200">Click to choose file or drag & drop here</p>
-                <p className="text-[11px] text-slate-500 mt-1">Supports GSMA Table 14.2, XML, Zip packages up to 50MB</p>
+                <p className="text-xs font-medium text-[#142D43] dark:text-[#F0F6FA]">Click to choose file or drag & drop here</p>
+                <p className="text-[11px] text-[#63798B] mt-1">Supports GSMA Table 14.2, XML, Zip packages up to 50MB</p>
               </div>
             )}
           </div>
 
-          <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-end space-x-3">
+          <div className="pt-3 border-t border-[#DCEAF2] dark:border-[#1F334A] flex justify-end space-x-2.5">
             <button
               type="button"
               onClick={() => setQuickUploadOpen(false)}
-              className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 dark:bg-slate-800 dark:text-slate-300 rounded-xl transition-colors"
+              className="px-3.5 py-1.5 text-xs font-medium text-[#142D43] dark:text-[#F0F6FA] hover:bg-[#EFF8FC] bg-white dark:bg-[#172437] border border-[#DCEAF2] dark:border-[#1F334A] rounded-lg transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className={`px-5 py-2.5 text-white text-xs font-semibold rounded-xl shadow-lg transition-all flex items-center space-x-2 ${isSubmitting ? 'bg-blue-400 cursor-not-allowed shadow-none' : 'bg-blue-600 hover:bg-blue-500 shadow-blue-600/30'}`}
+              className={`px-4 py-2 text-white text-xs font-medium rounded-lg shadow-sm transition-all flex items-center space-x-1.5 ${isSubmitting ? 'bg-[#1769AA]/50 cursor-not-allowed shadow-none' : 'bg-[#1769AA] hover:bg-[#13568c]'}`}
             >
-              <Upload className="w-4 h-4" />
+              <Upload className="w-3.5 h-3.5" />
               <span>{isSubmitting ? 'Processing...' : 'Ingest & Check Differences'}</span>
             </button>
           </div>

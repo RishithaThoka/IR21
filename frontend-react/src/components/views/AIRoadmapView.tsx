@@ -21,8 +21,8 @@ const ROADMAP_CARDS: RoadmapCard[] = [
     title: 'Tier 1 AI Roaming Analyst',
     subtitle: 'Automated IR.21 XML Intake & GSMA Schema Inspection',
     icon: Bot,
-    badgeColor: 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-500/20 dark:text-blue-400 dark:border-blue-500/30',
-    summary: 'Ingests inbound GSMA InfoExchange XML feeds & legacy PDF tables. Identifies GT routing & APN anomalies in seconds.',
+    badgeColor: 'bg-[#EFF8FC] text-[#1769AA] border-[#A7D8F0] dark:bg-[#172437] dark:text-[#A7D8F0] dark:border-[#1F334A]',
+    summary: 'Ingests inbound partner IR.21 XML feeds & exchange tables. Identifies GT routing & APN anomalies in seconds.',
     detailedCapabilities: [
       'Automated IR.21 GSMA Table 14.2 Schema Validation',
       'Optical Character Recognition (OCR) for legacy PDF tables',
@@ -38,7 +38,7 @@ const ROADMAP_CARDS: RoadmapCard[] = [
     title: 'Tier 2 AI Configuration Drafter',
     subtitle: 'NETCONF / RESTCONF Script Generation & Delta Comparison',
     icon: Sparkles,
-    badgeColor: 'bg-cyan-50 text-cyan-700 border-cyan-200 dark:bg-cyan-500/20 dark:text-cyan-300 dark:border-cyan-500/30',
+    badgeColor: 'bg-[#E4F2F9] text-[#1769AA] border-[#398FC2]/40 dark:bg-[#172437] dark:text-[#398FC2] dark:border-[#398FC2]/40',
     summary: 'Generates vendor-neutral NETCONF switch provisioning scripts & side-by-side Git diffs for Master Repository baselines.',
     detailedCapabilities: [
       'Vendor Switch CLI & NETCONF script generation (Ericsson, Huawei, Nokia, Cisco)',
@@ -55,7 +55,7 @@ const ROADMAP_CARDS: RoadmapCard[] = [
     title: 'Tier 3 Governed AI Execution',
     subtitle: 'Closed-Loop Switch Provisioning & Digital Twin Simulation',
     icon: Cpu,
-    badgeColor: 'bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-500/20 dark:text-purple-300 dark:border-purple-500/30',
+    badgeColor: 'bg-[#1769AA]/10 text-[#1769AA] border-[#1769AA]/30 dark:bg-[#1769AA]/25 dark:text-[#A7D8F0] dark:border-[#1769AA]/50',
     summary: 'Orchestrates closed-loop switch updates with real-time KPI monitoring & single-click emergency rollback triggers.',
     detailedCapabilities: [
       'Digital Twin pre-deployment network simulation',
@@ -72,7 +72,7 @@ const ROADMAP_CARDS: RoadmapCard[] = [
     title: 'Global Roaming Network AI',
     subtitle: 'Cross-Operator Alert Grid & Automated Revenue Protection',
     icon: Globe,
-    badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/20 dark:text-emerald-400 dark:border-emerald-500/30',
+    badgeColor: 'bg-[#EFF8FC] text-[#1769AA] border-[#DCEAF2] dark:bg-[#111C2B] dark:text-[#A7D8F0] dark:border-[#1F334A]',
     summary: 'Inter-operator intelligence grid predicting global roaming outages & wholesale billing leaks across connected MNOs.',
     detailedCapabilities: [
       'Cross-partner alert propagation for international GT outages',
@@ -89,53 +89,55 @@ export const AIRoadmapView: React.FC = () => {
   const [selectedCard, setSelectedCard] = useState<RoadmapCard | null>(null);
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6">
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#DCEAF2] dark:border-[#1F334A]">
         <div>
-          <div className="flex items-center space-x-2">
-            <Bot className="w-6 h-6 text-blue-600 dark:text-cyan-400" />
-            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Interactive AI & Automation Roadmap</h1>
+          <div className="flex items-center space-x-2.5">
+            <div className="w-8 h-8 rounded-lg bg-[#E4F2F9] dark:bg-[#172437] border border-[#A7D8F0] dark:border-[#1F334A] flex items-center justify-center text-[#1769AA] dark:text-[#A7D8F0]">
+              <Bot className="w-4 h-4" />
+            </div>
+            <h1 className="text-xl font-bold text-[#142D43] dark:text-[#F0F6FA] tracking-tight">Interactive AI & Automation Roadmap</h1>
             <HelpTooltip
               title="AI Roadmap"
               explanation="Generative AI roadmap detailing progression from Tier 1 AI Analyst down to Tier 3 Governed Closed-Loop Automation and Global Network Intelligence."
             />
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Click on any AI capability card to inspect detailed enterprise feature specs.</p>
+          <p className="text-xs text-[#4A657A] dark:text-[#8EA4B8] mt-1 ml-10.5">Click on any AI capability card to inspect detailed enterprise feature specifications.</p>
         </div>
       </div>
 
       {/* CARDS GRID */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {ROADMAP_CARDS.map((card) => {
           const Icon = card.icon;
           return (
             <div
               key={card.id}
               onClick={() => setSelectedCard(card)}
-              className="p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 rounded-3xl space-y-4 transition-all duration-300 cursor-pointer group hover:scale-[1.01] shadow-sm relative"
+              className="p-5 bg-white dark:bg-[#111C2B] border border-[#DCEAF2] dark:border-[#1F334A] hover:border-[#398FC2] dark:hover:border-[#398FC2] rounded-xl space-y-3.5 transition-all duration-200 cursor-pointer group shadow-sm hover:shadow-md relative"
             >
               <div className="flex items-center justify-between">
-                <span className={`px-3 py-1 text-xs font-mono font-bold rounded-full border ${card.badgeColor}`}>
+                <span className={`px-2.5 py-0.5 text-[11px] font-mono font-medium rounded-full border ${card.badgeColor}`}>
                   {card.tier}
                 </span>
-                <div className="w-9 h-9 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-blue-600 dark:text-cyan-400 group-hover:scale-110 transition-transform">
-                  <Icon className="w-5 h-5" />
+                <div className="w-8 h-8 rounded-lg bg-[#EFF8FC] dark:bg-[#172437] border border-[#DCEAF2] dark:border-[#1F334A] flex items-center justify-center text-[#1769AA] dark:text-[#A7D8F0] group-hover:scale-105 transition-transform">
+                  <Icon className="w-4 h-4" />
                 </div>
               </div>
 
               <div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white group-hover:text-blue-600 transition-colors">{card.title}</h3>
-                <p className="text-xs text-blue-600 dark:text-cyan-400 font-mono mt-0.5">{card.subtitle}</p>
+                <h3 className="text-sm font-semibold text-[#142D43] dark:text-[#F0F6FA] group-hover:text-[#1769AA] dark:group-hover:text-[#A7D8F0] transition-colors">{card.title}</h3>
+                <p className="text-xs text-[#1769AA] dark:text-[#398FC2] font-mono mt-0.5">{card.subtitle}</p>
               </div>
 
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{card.summary}</p>
+              <p className="text-xs text-[#4A657A] dark:text-[#8EA4B8] leading-relaxed font-normal">{card.summary}</p>
 
-              <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs">
-                <span className="text-slate-500 dark:text-slate-400 font-medium">Business ROI: <span className="text-emerald-600 dark:text-emerald-400 font-bold">{card.mnoValue}</span></span>
-                <span className="text-blue-600 dark:text-cyan-400 font-semibold flex items-center space-x-1 group-hover:translate-x-1 transition-transform">
+              <div className="pt-3 border-t border-[#DCEAF2] dark:border-[#1F334A] flex items-center justify-between text-xs">
+                <span className="text-[#4A657A] dark:text-[#8EA4B8] font-normal">Business ROI: <span className="text-[#20A779] dark:text-[#20A779] font-medium">{card.mnoValue}</span></span>
+                <span className="text-[#1769AA] dark:text-[#A7D8F0] font-medium flex items-center space-x-1 group-hover:translate-x-0.5 transition-transform">
                   <span>Details</span>
-                  <ChevronRight className="w-4 h-4" />
+                  <ChevronRight className="w-3.5 h-3.5" />
                 </span>
               </div>
             </div>
@@ -145,48 +147,48 @@ export const AIRoadmapView: React.FC = () => {
 
       {/* MODAL DETAILED CAPABILITIES DRAWER */}
       {selectedCard && (
-        <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-md z-50 flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-xl w-full p-6 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200 space-y-4">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+        <div className="fixed inset-0 bg-[#0B131E]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-[#111C2B] border border-[#DCEAF2] dark:border-[#1F334A] rounded-2xl max-w-xl w-full p-6 shadow-2xl relative animate-in fade-in duration-200 space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[#DCEAF2] dark:border-[#1F334A]">
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-2xl bg-blue-50 dark:bg-cyan-600/20 text-blue-600 dark:text-cyan-400 border border-blue-200 dark:border-cyan-500/30 flex items-center justify-center">
-                  {React.createElement(selectedCard.icon, { className: 'w-5 h-5' })}
+                <div className="w-9 h-9 rounded-lg bg-[#EFF8FC] dark:bg-[#172437] text-[#1769AA] dark:text-[#A7D8F0] border border-[#A7D8F0] dark:border-[#1F334A] flex items-center justify-center">
+                  {React.createElement(selectedCard.icon, { className: 'w-4 h-4' })}
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">{selectedCard.title}</h3>
-                  <p className="text-xs text-blue-600 dark:text-cyan-400 font-mono">{selectedCard.subtitle}</p>
+                  <h3 className="text-sm font-semibold text-[#142D43] dark:text-[#F0F6FA]">{selectedCard.title}</h3>
+                  <p className="text-xs text-[#1769AA] dark:text-[#398FC2] font-mono">{selectedCard.subtitle}</p>
                 </div>
               </div>
-              <button onClick={() => setSelectedCard(null)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
-                <X className="w-5 h-5" />
+              <button onClick={() => setSelectedCard(null)} className="text-[#63798B] hover:text-[#142D43] dark:hover:text-[#F0F6FA] p-1.5 rounded-lg hover:bg-[#EFF8FC] dark:hover:bg-[#172437]">
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="space-y-3 text-xs">
-              <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{selectedCard.summary}</p>
+            <div className="space-y-3.5 text-xs">
+              <p className="text-[#4A657A] dark:text-[#8EA4B8] leading-relaxed font-normal">{selectedCard.summary}</p>
 
-              <div className="p-4 bg-slate-50 dark:bg-slate-950 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
-                <div className="font-bold text-slate-900 dark:text-slate-200 font-mono text-[11px]">ENTERPRISE CAPABILITIES</div>
-                <div className="space-y-1.5 text-slate-700 dark:text-slate-300">
+              <div className="p-4 bg-[#EFF8FC] dark:bg-[#172437] rounded-xl border border-[#DCEAF2] dark:border-[#1F334A] space-y-2.5">
+                <div className="font-semibold text-[#142D43] dark:text-[#F0F6FA] font-mono text-[11px] tracking-wider uppercase">ENTERPRISE CAPABILITIES</div>
+                <div className="space-y-2 text-[#4A657A] dark:text-[#8EA4B8] font-normal">
                   {selectedCard.detailedCapabilities.map((cap, idx) => (
                     <div key={idx} className="flex items-start space-x-2">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#20A779] shrink-0 mt-0.5" />
                       <span>{cap}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="p-3.5 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 rounded-2xl text-emerald-800 dark:text-emerald-300 text-xs">
-                <span className="font-bold">MNO Value Proposition: </span>
-                {selectedCard.mnoValue}
+              <div className="p-3 bg-[#E4F2F9] dark:bg-[#111C2B] border border-[#A7D8F0] dark:border-[#1F334A] rounded-xl text-[#142D43] dark:text-[#F0F6FA] text-xs">
+                <span className="font-semibold text-[#1769AA] dark:text-[#398FC2]">MNO Value Proposition: </span>
+                <span className="font-normal">{selectedCard.mnoValue}</span>
               </div>
             </div>
 
-            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+            <div className="pt-3 border-t border-[#DCEAF2] dark:border-[#1F334A] flex justify-end">
               <button
                 onClick={() => setSelectedCard(null)}
-                className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-xl shadow-md transition-colors"
+                className="px-4 py-2 bg-[#1769AA] hover:bg-[#13568c] text-white text-xs font-medium rounded-lg shadow-sm transition-colors"
               >
                 Close Capability Spec
               </button>

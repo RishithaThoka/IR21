@@ -34,6 +34,7 @@ import {
 } from 'lucide-react';
 import { useStore, canAccessTab } from '../../store/useStore';
 import { NavigationTab } from '../../types';
+import { MobileumLogo } from '../common/MobileumLogo';
 
 interface SidebarItem {
   id: NavigationTab;
@@ -91,9 +92,9 @@ export const Sidebar: React.FC = () => {
 
   // Ownership Engine items (Admin only)
   const OWNERSHIP_ENGINE_ITEMS: OwnershipEngineItem[] = [
-    { id: 'admin-rules',     label: 'Classification Rules', icon: Shield },
-    { id: 'admin-catalog',   label: 'Field Catalog',        icon: BookOpen },
-    { id: 'admin-overrides', label: 'Field Overrides',      icon: Sliders },
+    { id: 'admin-rules', label: 'Classification Rules', icon: Shield },
+    { id: 'admin-catalog', label: 'Field Catalog', icon: BookOpen },
+    { id: 'admin-overrides', label: 'Field Overrides', icon: Sliders },
   ];
 
   const isOwnershipAdmin = activeRole === 'Admin';
@@ -106,28 +107,25 @@ export const Sidebar: React.FC = () => {
 
   return (
     <aside
-      className={`bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transition-all duration-300 flex flex-col justify-between sticky top-0 h-screen z-40 ${
-        collapsed ? 'w-20' : 'w-64'
-      }`}
+      className={`bg-white dark:bg-[#0E1726] border-r border-[#DCEAF2] dark:border-[#1F334A] transition-all duration-300 flex flex-col justify-between sticky top-0 h-screen z-40 ${collapsed ? 'w-20' : 'w-64'
+        }`}
     >
       {/* Brand Header */}
       <div>
-        <div className="h-16 px-4 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
+        <div className="h-16 px-4 flex items-center justify-between border-b border-[#DCEAF2] dark:border-[#1F334A]">
           <div
             onClick={() => setActiveTab('landing')}
             className="flex items-center space-x-3 cursor-pointer group"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 via-blue-500 to-cyan-400 p-0.5 shadow-md shadow-blue-500/10 group-hover:scale-105 transition-transform flex items-center justify-center">
-              <div className="w-full h-full bg-white dark:bg-slate-950 rounded-[10px] flex items-center justify-center">
-                <Sparkles className="w-5 h-5 text-blue-600 dark:text-cyan-400" />
-              </div>
+            <div className="w-10 h-10 rounded-xl bg-[#EFF8FC] dark:bg-[#111C2B] border border-[#DCEAF2] dark:border-[#1F334A] p-2 shadow-sm group-hover:border-[#398FC2] dark:group-hover:border-[#398FC2] transition-colors flex items-center justify-center">
+              <MobileumLogo className="w-full h-full" />
             </div>
             {!collapsed && (
               <div>
-                <span className="font-extrabold text-lg tracking-tight text-slate-900 dark:text-white block leading-none">
+                <span className="font-extrabold text-base tracking-tight text-[#142D43] dark:text-white block leading-none">
                   MOBILEUM
                 </span>
-                <span className="text-[10px] text-blue-600 dark:text-cyan-400 font-mono tracking-wider">
+                <span className="text-[10px] text-[#1769AA] dark:text-[#43C6DB] font-mono tracking-wider font-semibold">
                   ROAMING AUTOMATION
                 </span>
               </div>
@@ -136,35 +134,32 @@ export const Sidebar: React.FC = () => {
 
           <button
             onClick={() => setCollapsed(!collapsed)}
-            className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors hidden sm:block"
+            className="p-1.5 text-[#63798B] hover:text-[#142D43] dark:hover:text-[#F0F6FA] hover:bg-[#EFF8FC] dark:hover:bg-[#172437] rounded-lg transition-colors hidden sm:block"
           >
             {collapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
           </button>
         </div>
 
         {/* Navigation List */}
-        <nav className="p-3 space-y-4 overflow-y-auto max-h-[calc(100vh-8rem)]">
+        <nav className="p-3 space-y-4 overflow-y-auto max-h-[calc(100vh-8.5rem)]">
           {/* Document Viewer shortcut — shown when a doc is selected */}
           {canAccessTab(activeRole, 'document-viewer') && (
             <div className="space-y-1">
               {!collapsed && (
-                <div className="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">Document</div>
+                <div className="px-3 text-[10px] font-bold uppercase tracking-wider text-[#63798B] dark:text-[#8EA4B8] mb-1.5">Document</div>
               )}
               <button
                 onClick={() => setActiveTab('document-viewer')}
                 title={collapsed ? 'Document Viewer' : undefined}
-                className={`w-full flex items-center ${
-                  collapsed ? 'justify-center px-2' : 'justify-between px-3'
-                } py-2 rounded-xl text-xs font-semibold transition-all group ${
-                  activeTab === 'document-viewer'
-                    ? 'bg-blue-50 dark:bg-blue-600/20 text-blue-600 dark:text-white border border-blue-200 dark:border-blue-500/30 shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80'
-                }`}
+                className={`w-full flex items-center ${collapsed ? 'justify-center px-2' : 'justify-between px-3'
+                  } py-2 rounded-xl text-xs font-semibold transition-all group ${activeTab === 'document-viewer'
+                    ? 'bg-[#EFF8FC] dark:bg-[#1769AA]/20 text-[#1769AA] dark:text-[#A7D8F0] border-l-4 border-[#1769AA] dark:border-[#4FA3D9] shadow-sm pl-2.5'
+                    : 'text-[#63798B] dark:text-[#8EA4B8] hover:text-[#142D43] dark:hover:text-[#F0F6FA] hover:bg-[#F4FAFD] dark:hover:bg-[#172437]/60'
+                  }`}
               >
                 <div className="flex items-center space-x-3">
-                  <Eye className={`w-4 h-4 transition-colors ${
-                    activeTab === 'document-viewer' ? 'text-blue-600 dark:text-cyan-400' : 'text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200'
-                  }`} />
+                  <Eye className={`w-4 h-4 transition-colors ${activeTab === 'document-viewer' ? 'text-[#1769AA] dark:text-[#43C6DB]' : 'text-[#63798B] group-hover:text-[#1769AA] dark:group-hover:text-[#A7D8F0]'
+                    }`} />
                   {!collapsed && <span>Document Viewer</span>}
                 </div>
               </button>
@@ -176,7 +171,7 @@ export const Sidebar: React.FC = () => {
             return (
               <div key={cat} className="space-y-1">
                 {!collapsed && (
-                  <div className="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
+                  <div className="px-3 text-[10px] font-bold uppercase tracking-wider text-[#63798B] dark:text-[#8EA4B8] mb-1.5">
                     {cat}
                   </div>
                 )}
@@ -190,28 +185,24 @@ export const Sidebar: React.FC = () => {
                       key={item.id}
                       onClick={() => setActiveTab(item.id)}
                       title={collapsed ? item.label : undefined}
-                      className={`w-full flex items-center ${
-                        collapsed ? 'justify-center px-2' : 'justify-between px-3'
-                      } py-2 rounded-xl text-xs font-semibold transition-all group ${
-                        isActive
-                          ? 'bg-blue-50 dark:bg-blue-600/20 text-blue-600 dark:text-white border border-blue-200 dark:border-blue-500/30 shadow-sm'
-                          : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80'
-                      }`}
+                      className={`w-full flex items-center ${collapsed ? 'justify-center px-2' : 'justify-between px-3'
+                        } py-2 rounded-xl text-xs font-semibold transition-all group ${isActive
+                          ? 'bg-[#EFF8FC] dark:bg-[#1769AA]/20 text-[#1769AA] dark:text-[#A7D8F0] border-l-4 border-[#1769AA] dark:border-[#4FA3D9] shadow-sm pl-2.5'
+                          : 'text-[#63798B] dark:text-[#8EA4B8] hover:text-[#142D43] dark:hover:text-[#F0F6FA] hover:bg-[#F4FAFD] dark:hover:bg-[#172437]/60'
+                        }`}
                     >
                       <div className="flex items-center space-x-3">
                         <Icon
-                          className={`w-4 h-4 transition-colors ${
-                            isActive ? 'text-blue-600 dark:text-cyan-400' : 'text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200'
-                          }`}
+                          className={`w-4 h-4 transition-colors ${isActive ? 'text-[#1769AA] dark:text-[#43C6DB]' : 'text-[#63798B] group-hover:text-[#1769AA] dark:group-hover:text-[#A7D8F0]'
+                            }`}
                         />
                         {!collapsed && <span>{item.label}</span>}
                       </div>
 
                       {!collapsed && item.badge !== undefined && (
                         <span
-                          className={`px-2 py-0.5 text-[10px] font-mono font-bold rounded-full ${
-                            item.badgeColor || 'bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-400'
-                          }`}
+                          className={`px-2 py-0.5 text-[10px] font-mono font-bold rounded-full border ${item.badgeColor || 'bg-[#E4F2F9] text-[#1769AA] border-[#DCEAF2] dark:bg-[#1769AA]/30 dark:text-[#A7D8F0] dark:border-[#1F334A]'
+                            }`}
                         >
                           {item.badge}
                         </span>
@@ -229,7 +220,7 @@ export const Sidebar: React.FC = () => {
               {!collapsed && (
                 <button
                   onClick={() => setOwnershipExpanded(v => !v)}
-                  className="w-full px-3 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-violet-500 dark:text-violet-400 mb-1 hover:text-violet-700 dark:hover:text-violet-300 transition-colors"
+                  className="w-full px-3 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[#398FC2] dark:text-[#A7D8F0] mb-1.5 hover:text-[#1769AA] dark:hover:text-white transition-colors"
                 >
                   <span>⚙ Ownership Engine</span>
                   {ownershipExpanded
@@ -238,7 +229,7 @@ export const Sidebar: React.FC = () => {
                   }
                 </button>
               )}
-              {collapsed && <div className="px-3 py-1"><Sliders className="w-3.5 h-3.5 text-violet-400" /></div>}
+              {collapsed && <div className="px-3 py-1"><Sliders className="w-3.5 h-3.5 text-[#398FC2]" /></div>}
 
               {(ownershipExpanded || collapsed) && OWNERSHIP_ENGINE_ITEMS.map(item => {
                 const Icon = item.icon;
@@ -248,18 +239,15 @@ export const Sidebar: React.FC = () => {
                     key={item.id}
                     onClick={() => setActiveTab(item.id)}
                     title={collapsed ? item.label : undefined}
-                    className={`w-full flex items-center ${
-                      collapsed ? 'justify-center px-2' : 'justify-start px-3'
-                    } py-2 rounded-xl text-xs font-semibold transition-all group ${
-                      isActive
-                        ? 'bg-violet-50 dark:bg-violet-600/20 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-500/30 shadow-sm'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80'
-                    }`}
+                    className={`w-full flex items-center ${collapsed ? 'justify-center px-2' : 'justify-start px-3'
+                      } py-2 rounded-xl text-xs font-semibold transition-all group ${isActive
+                        ? 'bg-[#EFF8FC] dark:bg-[#1769AA]/20 text-[#1769AA] dark:text-[#A7D8F0] border-l-4 border-[#1769AA] dark:border-[#4FA3D9] shadow-sm pl-2.5'
+                        : 'text-[#63798B] dark:text-[#8EA4B8] hover:text-[#142D43] dark:hover:text-[#F0F6FA] hover:bg-[#F4FAFD] dark:hover:bg-[#172437]/60'
+                      }`}
                   >
                     <div className="flex items-center space-x-3">
-                      <Icon className={`w-4 h-4 transition-colors ${
-                        isActive ? 'text-violet-600 dark:text-violet-400' : 'text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200'
-                      }`} />
+                      <Icon className={`w-4 h-4 transition-colors ${isActive ? 'text-[#1769AA] dark:text-[#43C6DB]' : 'text-[#63798B] group-hover:text-[#1769AA] dark:group-hover:text-[#A7D8F0]'
+                        }`} />
                       {!collapsed && <span>{item.label}</span>}
                     </div>
                   </button>
@@ -272,16 +260,16 @@ export const Sidebar: React.FC = () => {
 
       {/* Footer Info */}
       {!collapsed && (
-        <div className="p-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 text-xs">
-          <div className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between shadow-sm">
+        <div className="p-3 border-t border-[#DCEAF2] dark:border-[#1F334A] bg-[#F8FCFE] dark:bg-[#0B131E] text-xs">
+          <div className="p-2.5 rounded-xl bg-white dark:bg-[#111C2B] border border-[#DCEAF2] dark:border-[#1F334A] flex items-center justify-between shadow-card">
             <div>
-              <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">SYSTEM HEALTH</div>
-              <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center space-x-1 mt-0.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+              <div className="text-[10px] text-[#63798B] dark:text-[#8EA4B8] font-mono uppercase font-semibold">System Health</div>
+              <div className="text-xs font-bold text-[#20A779] dark:text-[#28C28D] flex items-center space-x-1.5 mt-0.5">
+                <span className="w-2 h-2 rounded-full bg-[#20A779] dark:bg-[#28C28D] animate-ping" />
                 <span>99.98% Operational</span>
               </div>
             </div>
-            <span className="text-[10px] font-mono text-slate-400">v14.2-GSMA</span>
+            <span className="text-[10px] font-mono text-[#63798B] dark:text-[#8EA4B8]">v14.2-GSMA</span>
           </div>
         </div>
       )}
